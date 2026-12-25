@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>原子聽打助手</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+
+  <div class="app-shell">
+    <!-- Clean Editorial Header -->
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <circle cx="64" cy="64" r="46" stroke="#18181B" stroke-width="6" />
+          <circle cx="64" cy="64" r="28" stroke="#18181B" stroke-width="6" stroke-opacity="0.72" />
+          <circle cx="64" cy="64" r="10" fill="#18181B" />
+        </svg>
+        <div class="min-w-0">
+          <h1 class="brand-title">原子聽打</h1>
+          <p id="today-date-label" class="brand-date"></p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="cloud-sync-badge" type="button" class="sync-pill" title="點擊同步或設定雲端">
+          <span id="cloud-sync-dot" class="sync-dot"></span>
+          <span id="cloud-sync-text">本機模式</span>
+        </button>
+        <button id="open-settings-btn" type="button" class="icon-btn" aria-label="設定" title="雲端同步與離線設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <div class="streak-label">
+          連續 <span id="header-streak" class="streak-num tabular-nums">0</span> 天
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: PRACTICE -->
+    <section id="view-practice" class="view-section stack-5">
+      <!-- Horizontal Underline Language Tabs -->
+      <div class="lang-tabs">
+        <button type="button" data-lang="en" class="lang-btn active">
+          <div class="lang-btn-top">
+            <span>英文</span>
+            <span id="done-badge-en" class="done-badge hidden">✓</span>
+          </div>
+          <span id="pill-level-en" class="lang-level">B2</span>
+        </button>
+        <button type="button" data-lang="ja" class="lang-btn">
+          <div class="lang-btn-top">
+            <span>日文</span>
+            <span id="done-badge-ja" class="done-badge hidden">✓</span>
+          </div>
+          <span id="pill-level-ja" class="lang-level">B1 (N3)</span>
+        </button>
+        <button type="button" data-lang="de" class="lang-btn">
+          <div class="lang-btn-top">
+            <span>德文</span>
+            <span id="done-badge-de" class="done-badge hidden">✓</span>
+          </div>
+          <span id="pill-level-de" class="lang-level">A1</span>
+        </button>
+      </div>
+
+      <!-- Compact Single Horizontal Control Strip -->
+      <div class="control-strip">
+        <div class="control-left">
+          <label for="level-select" class="control-label">難度</label>
+          <select id="level-select" class="level-select"></select>
+        </div>
+        <div class="control-right">
+          <div class="speed-group">
+            <button type="button" data-speed="0.8" class="speed-btn">0.8x</button>
+            <button type="button" data-speed="1" class="speed-btn active">1.0x</button>
+            <button type="button" data-speed="1.15" class="speed-btn">1.15x</button>
+          </div>
+          <button id="next-question-btn" type="button" class="next-link-btn">換一題 →</button>
+        </div>
+      </div>
+
+      <!-- Minimal Focal Audio Player -->
+      <div class="player-card">
+        <button id="play-audio-btn" type="button" class="play-btn" aria-label="播放語音">
+          <svg id="play-icon" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+
+        <div id="waveform" class="waveform paused-wave" aria-hidden="true">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+
+        <div class="player-meta">
+          <span>重聽 <strong id="replay-count" class="tabular-nums">0</strong> 次</span>
+          <span class="player-sep">·</span>
+          <span id="voice-status">原生語音</span>
+        </div>
+
+        <div id="voice-warning" class="voice-warning hidden"></div>
+      </div>
+
+      <!-- Dictation Input -->
+      <div class="stack-2-5">
+        <div class="row-between">
+          <label for="dictation-input" class="input-label">聽打作答</label>
+          <button id="hint-btn" type="button" class="hint-toggle">提示</button>
+        </div>
+
+        <p id="hint-box" class="hint-box hidden"></p>
+
+        <textarea id="dictation-input" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="聽完語音後，在此輸入句子..." class="text-area"></textarea>
+
+        <!-- German Special Characters -->
+        <div id="de-char-bar" class="char-bar hidden">
+          <span class="char-bar-label">德語：</span>
+          <button type="button" data-char="ä" class="char-btn">ä</button>
+          <button type="button" data-char="ö" class="char-btn">ö</button>
+          <button type="button" data-char="ü" class="char-btn">ü</button>
+          <button type="button" data-char="ß" class="char-btn">ß</button>
+          <button type="button" data-char="Ä" class="char-btn">Ä</button>
+          <button type="button" data-char="Ö" class="char-btn">Ö</button>
+          <button type="button" data-char="Ü" class="char-btn">Ü</button>
+        </div>
+
+        <div class="action-row">
+          <button id="submit-btn" type="button" class="btn-primary flex-1">送出批改</button>
+          <button id="clear-btn" type="button" class="btn-ghost">清除</button>
+        </div>
+      </div>
+
+      <!-- Result Feedback (Target-Based Diff Only, No Strikethrough) -->
+      <div id="result-card" class="result-card stack-4 hidden">
+        <div class="result-head">
+          <div class="result-score-wrap">
+            <span id="result-badge-emoji" class="result-emoji">🎉</span>
+            <span id="result-accuracy" class="result-accuracy tabular-nums">100%</span>
+            <span id="result-mastery-pill" class="pill pill-sm pill-zinc"></span>
+            <span id="result-meta" class="result-meta"></span>
+          </div>
+          <span id="result-tier-pill" class="pill"></span>
+        </div>
+
+        <div class="result-box">
+          <div class="result-sub">
+            <p class="field-kicker">逐字比對</p>
+            <div id="diff-output" class="diff-output"></div>
+          </div>
+          <div class="result-sub">
+            <p class="field-kicker">正解與翻譯</p>
+            <p id="answer-text" class="answer-text"></p>
+            <p id="answer-translation" class="answer-translation"></p>
+          </div>
+          <div id="grammar-note-box" class="result-sub hidden">
+            <p id="grammar-note-label" class="field-kicker">句型與搭配重點</p>
+            <p id="grammar-note-text" class="grammar-note-text"></p>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-mini-title">重點單字</p>
+          <div id="sentence-vocab-list" class="divide-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CALENDAR -->
+    <section id="view-calendar" class="view-section stack-5 hidden">
+      <div class="cal-filters">
+        <button type="button" data-cfilter="all" class="cfilter-btn active">全部</button>
+        <button type="button" data-cfilter="en" class="cfilter-btn">英文</button>
+        <button type="button" data-cfilter="ja" class="cfilter-btn">日文</button>
+        <button type="button" data-cfilter="de" class="cfilter-btn">德文</button>
+      </div>
+
+      <div class="metrics-row">
+        <div>
+          <p class="metric-label">累積挑戰</p>
+          <p id="stat-total-days" class="metric-value tabular-nums">0 天</p>
+        </div>
+        <div>
+          <p class="metric-label">連續天數</p>
+          <p id="stat-streak-days" class="metric-value tabular-nums">0 天</p>
+        </div>
+        <div>
+          <p class="metric-label">平均正確率</p>
+          <p id="stat-avg-acc" class="metric-value tabular-nums">--%</p>
+        </div>
+      </div>
+
+      <div class="stack-3">
+        <div class="row-between">
+          <button id="prev-month-btn" type="button" class="cal-nav-btn" aria-label="上個月">‹</button>
+          <h2 id="calendar-month-title" class="cal-month-title"></h2>
+          <button id="next-month-btn" type="button" class="cal-nav-btn" aria-label="下個月">›</button>
+        </div>
+
+        <div class="cal-weekdays">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+
+        <div id="calendar-grid" class="cal-grid"></div>
+
+        <div class="legend-row">
+          <span class="font-semibold text-rose-500">0%</span>
+          <div class="legend-bar"></div>
+          <span class="font-semibold text-blue-600">100% 🎉</span>
+        </div>
+      </div>
+
+      <div id="day-detail-card" class="day-detail-card stack-2 hidden">
+        <h3 id="day-detail-title" class="day-detail-title"></h3>
+        <div id="day-detail-items" class="divide-list"></div>
+      </div>
+
+      <div class="cal-sync-footer stack-2-5">
+        <p class="cal-sync-note">需要手動搬移紀錄？請至右上角「設定」進行 JSON 備份或匯入。</p>
+        <div class="flex-gap-2">
+          <button id="cal-open-settings-btn" type="button" class="btn-outline flex-1">開啟雲端同步與備份設定</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DIFFICULT VOCABULARY -->
+    <section id="view-vocab" class="view-section stack-4 hidden">
+      <div class="row-between">
+        <div class="segmented">
+          <button type="button" data-vstatus="pending" class="vstatus-btn active">待複習 <span id="vcount-pending">0</span></button>
+          <button type="button" data-vstatus="mastered" class="vstatus-btn">已熟記 <span id="vcount-mastered">0</span></button>
+        </div>
+        <button id="start-quiz-btn" type="button" class="btn-sm-primary">聽力抽考 (5題)</button>
+      </div>
+
+      <div class="vfilter-tabs">
+        <button type="button" data-vfilter="all" class="vfilter-btn active">全部 <span class="vlang-cnt">0</span></button>
+        <button type="button" data-vfilter="en" class="vfilter-btn">英文 <span class="vlang-cnt">0</span></button>
+        <button type="button" data-vfilter="ja" class="vfilter-btn">日文 <span class="vlang-cnt">0</span></button>
+        <button type="button" data-vfilter="de" class="vfilter-btn">德文 <span class="vlang-cnt">0</span></button>
+      </div>
+
+      <div class="flex-gap-2">
+        <input id="vocab-search-input" type="search" placeholder="搜尋單字、讀音或中文..." class="search-input flex-1" />
+        <select id="vocab-sort-select" class="sort-select">
+          <option value="newest">最新加入</option>
+          <option value="oldest">最久未複習</option>
+          <option value="alpha">A–Z 排序</option>
+        </select>
+      </div>
+
+      <!-- Cloze Listening Quiz Box -->
+      <div id="vocab-quiz-box" class="quiz-box stack-3 hidden">
+        <div class="row-between">
+          <div class="flex-gap-2">
+            <span class="quiz-title">聽力抽考</span>
+            <span id="quiz-progress-badge" class="quiz-badge">1 / 5</span>
+          </div>
+          <div class="flex-gap-2">
+            <button id="quiz-next-btn" type="button" class="text-xs font-semibold text-zinc-700">換一題 →</button>
+            <button id="close-quiz-btn" type="button" class="text-xs text-zinc-400">關閉</button>
+          </div>
+        </div>
+
+        <div class="row-between flex-wrap">
+          <div class="flex-gap-2">
+            <button id="quiz-play-btn" type="button" class="btn-sm-primary">🔊 播放整句</button>
+            <button id="quiz-play-word-btn" type="button" class="btn-outline hidden">只聽單字</button>
+          </div>
+          <button id="quiz-hint-btn" type="button" class="text-xs text-zinc-500 underline-muted">看提示</button>
+        </div>
+
+        <span id="quiz-lang-label" class="text-11 text-zinc-500" style="display:block;"></span>
+        <div id="quiz-cloze-box" class="quiz-cloze hidden"></div>
+        <div id="quiz-hint-box" class="quiz-hint hidden"></div>
+
+        <div class="flex-gap-2">
+          <input id="quiz-input" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="先聽音檔，直接輸入單字..." class="text-input flex-1" style="font-size:0.875rem;padding:0.5rem 0.7rem;" />
+          <button id="quiz-check-btn" type="button" class="btn-sm-primary" style="padding:0.5rem 0.9rem;">檢查</button>
+        </div>
+
+        <!-- German Special Characters inside Quiz -->
+        <div id="quiz-de-char-bar" class="char-bar hidden">
+          <span class="char-bar-label">德語：</span>
+          <button type="button" data-qchar="ä" class="char-btn quiz-char-btn">ä</button>
+          <button type="button" data-qchar="ö" class="char-btn quiz-char-btn">ö</button>
+          <button type="button" data-qchar="ü" class="char-btn quiz-char-btn">ü</button>
+          <button type="button" data-qchar="ß" class="char-btn quiz-char-btn">ß</button>
+          <button type="button" data-qchar="Ä" class="char-btn quiz-char-btn">Ä</button>
+          <button type="button" data-qchar="Ö" class="char-btn quiz-char-btn">Ö</button>
+          <button type="button" data-qchar="Ü" class="char-btn quiz-char-btn">Ü</button>
+        </div>
+
+        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        <p class="quiz-note">不同天累計答對 2 次會自動標記為「已熟記」並同步至雲端試算表（若找不到對應例句音檔則自動改播單字）。</p>
+      </div>
+
+      <div id="vocab-list" class="divide-list"></div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card stack-4">
+      <div class="row-between">
+        <h2 id="settings-modal-title" class="modal-title">雲端同步與離線設定</h2>
+        <button id="close-settings-btn" type="button" class="chip-del" aria-label="關閉設定">✕</button>
+      </div>
+
+      <div class="stack-2-5">
+        <div>
+          <label for="cfg-gas-url" class="field-label">Google Apps Script 網址（/exec）</label>
+          <input id="cfg-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="field-input" />
+          <p class="modal-help">網址與通行密鑰只會存在你這台裝置的瀏覽器（localStorage），絕不會寫進公開網頁。</p>
+        </div>
+
+        <div>
+          <label for="cfg-api-token" class="field-label">個人通行密鑰（API_TOKEN）</label>
+          <div class="token-row">
+            <input id="cfg-api-token" type="password" placeholder="填入 Apps Script 設定的密鑰" class="field-input flex-1" />
+            <button id="toggle-token-vis-btn" type="button" class="btn-outline shrink-0">顯示</button>
+          </div>
+        </div>
+
+        <div class="flex-gap-2 pt-1">
+          <button id="save-sync-cfg-btn" type="button" class="btn-sm-primary flex-1" style="padding:0.55rem 0.75rem;">測試並儲存連線</button>
+          <button id="manual-sync-now-btn" type="button" class="btn-outline shrink-0">立即雙向同步</button>
+        </div>
+        <button id="clear-sync-cfg-btn" type="button" class="text-11 text-zinc-400" style="text-align:left;">清除這台裝置的雲端連線設定</button>
+        <p id="cfg-status-msg" class="status-inline hidden"></p>
+      </div>
+
+      <div id="offline-cache-section" class="modal-section stack-2">
+        <p class="field-label" style="margin:0;">離線音檔快取</p>
+        <p class="modal-help" style="margin:0;">預先下載全部音檔到手機瀏覽器，沒網路也能秒播。</p>
+        <button id="prefetch-audio-btn" type="button" class="btn-outline w-full">預先下載離線音檔</button>
+        <p id="prefetch-status-msg" class="status-inline hidden"></p>
+      </div>
+
+      <div class="modal-section stack-2-5">
+        <p class="field-label" style="margin:0;">手動備份與還原（JSON）</p>
+        <div class="flex-gap-2">
+          <button id="export-sync-btn" type="button" class="btn-outline flex-1">複製備份 JSON</button>
+          <button id="toggle-import-btn" type="button" class="btn-outline shrink-0">匯入</button>
+        </div>
+        <div id="import-box" class="stack-2 hidden">
+          <textarea id="import-json-input" rows="3" placeholder="貼上備份 JSON 內容..." class="field-input"></textarea>
+          <button id="apply-import-btn" type="button" class="btn-sm-primary w-full" style="padding:0.5rem;">確認匯入並合併</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native-style Bottom Tab Bar -->
+  <nav class="bottom-nav" role="tablist">
+    <div class="bottom-nav-inner">
+      <button id="tab-practice" type="button" class="nav-tab active" data-tab="practice">
+        <span class="nav-tab-icon">🎧</span>
+        <span>今日聽打</span>
+      </button>
+      <button id="tab-calendar" type="button" class="nav-tab" data-tab="calendar">
+        <span class="nav-tab-icon">📅</span>
+        <span>挑戰月曆</span>
+      </button>
+      <button id="tab-vocab" type="button" class="nav-tab" data-tab="vocab">
+        <span class="nav-tab-icon">📖</span>
+        <span>困難生字 <span id="vocab-count-badge" class="text-11 font-bold text-zinc-500">(0)</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <audio id="native-audio-player" preload="auto" playsinline class="hidden"></audio>
+
+  <script src="./app.js"></script>
+</body>
+</html>
