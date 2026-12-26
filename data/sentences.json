@@ -2,42 +2,6 @@
   "en": [
     {
       "level": "B2",
-      "text": "Could you forward the updated budget spreadsheet before noon?",
-      "translation": "可以麻煩你在中午前轉寄更新後的預算試算表嗎？",
-      "vocab": [
-        {
-          "word": "forward",
-          "pos": "v.",
-          "meaning": "轉寄、傳送"
-        }
-      ]
-    },
-    {
-      "level": "B2",
-      "text": "Make sure to back up your files before installing the software update.",
-      "translation": "在安裝軟體更新前，請務必備份你的檔案。",
-      "vocab": [
-        {
-          "word": "back up",
-          "pos": "phr. v.",
-          "meaning": "備份"
-        }
-      ]
-    },
-    {
-      "level": "B2",
-      "text": "The updated report highlights several risks we need to address.",
-      "translation": "這份更新後的報告點出了幾個我們需要處理的風險。",
-      "vocab": [
-        {
-          "word": "highlight",
-          "pos": "v.",
-          "meaning": "強調、凸顯"
-        }
-      ]
-    },
-    {
-      "level": "B2",
       "text": "We decided to postpone the launch until all issues are resolved.",
       "translation": "我們決定延後發表，直到所有問題都解決為止。",
       "vocab": [
@@ -48,19 +12,6 @@
         }
       ],
       "grammarNote": "「postpone + N」＝延後；「until + 現在式」表「直到……為止」。"
-    },
-    {
-      "level": "B2",
-      "text": "Please confirm the venue details before sending out the invitations.",
-      "translation": "寄出邀請函之前，請先確認場地細節。",
-      "vocab": [
-        {
-          "word": "venue",
-          "pos": "n.",
-          "meaning": "場地、舉辦地點"
-        }
-      ],
-      "grammarNote": "「before + V-ing」：send out 連讀常被聽成單音節。"
     },
     {
       "level": "A1",
@@ -76,18 +27,6 @@
     },
     {
       "level": "A1",
-      "text": "My sister lives in a small apartment downtown.",
-      "translation": "我姊妹住在市中心的一間小公寓。",
-      "vocab": [
-        {
-          "word": "apartment",
-          "pos": "n.",
-          "meaning": "公寓"
-        }
-      ]
-    },
-    {
-      "level": "A1",
       "text": "Please close the window because it is cold.",
       "translation": "天氣很冷，請把窗戶關起來。",
       "vocab": [
@@ -95,18 +34,6 @@
           "word": "window",
           "pos": "n.",
           "meaning": "窗戶"
-        }
-      ]
-    },
-    {
-      "level": "A2",
-      "text": "We are going to visit our grandparents this weekend.",
-      "translation": "我們這週末要去探望祖父母。",
-      "vocab": [
-        {
-          "word": "grandparents",
-          "pos": "n.",
-          "meaning": "祖父母"
         }
       ]
     },
@@ -136,43 +63,6 @@
     },
     {
       "level": "B1",
-      "text": "I will call you back as soon as I finish dinner.",
-      "translation": "我一吃完晚餐就會回電給你。",
-      "vocab": [
-        {
-          "word": "as soon as",
-          "pos": "phr.",
-          "meaning": "一……就……"
-        }
-      ],
-      "grammarNote": "「as soon as + 主詞 + 現在式動詞」表「一……就……」，後面不用 will。"
-    },
-    {
-      "level": "B1",
-      "text": "We should leave earlier to avoid the morning traffic.",
-      "translation": "我們應該早一點出門以避開早上的塞車。",
-      "vocab": [
-        {
-          "word": "avoid",
-          "pos": "v.",
-          "meaning": "避開、避免"
-        }
-      ]
-    },
-    {
-      "level": "B1",
-      "text": "He spent the whole afternoon organizing his desk.",
-      "translation": "他花了整個下午整理書桌。",
-      "vocab": [
-        {
-          "word": "organize",
-          "pos": "v.",
-          "meaning": "整理"
-        }
-      ]
-    },
-    {
-      "level": "B1",
       "text": "Can you recommend a quiet cafe near the station?",
       "translation": "你能推薦車站附近安靜的咖啡廳嗎？",
       "vocab": [
@@ -194,95 +84,6 @@
           "meaning": "配送、外送"
         }
       ]
-    },
-    {
-      "level": "B2",
-      "text": "We need to finalize the budget before submitting the proposal.",
-      "translation": "在提交提案之前，我們需要敲定預算。",
-      "vocab": [
-        {
-          "word": "finalize",
-          "pos": "v.",
-          "meaning": "敲定、完成"
-        }
-      ],
-      "grammarNote": "搭配詞「finalize the budget」（敲定預算）；「before + V-ing」。"
-    },
-    {
-      "level": "B2",
-      "text": "Their customer service team responded promptly to our complaint.",
-      "translation": "他們的客服團隊迅速回覆了我們的申訴。",
-      "vocab": [
-        {
-          "word": "promptly",
-          "pos": "adv.",
-          "meaning": "迅速地"
-        }
-      ]
-    },
-    {
-      "level": "C1",
-      "text": "The study highlights a growing disparity between urban and rural incomes.",
-      "translation": "這項研究凸顯出城鄉收入差距日益擴大。",
-      "vocab": [
-        {
-          "word": "disparity",
-          "pos": "n.",
-          "meaning": "差距、懸殊"
-        }
-      ],
-      "grammarNote": "「disparity between A and B」＝ A 與 B 之間的差距／懸殊。"
-    },
-    {
-      "level": "C1",
-      "text": "Her remarks were deliberately ambiguous to avoid alienating either side.",
-      "translation": "她的言詞刻意保持模糊，以避免疏遠任何一方。",
-      "vocab": [
-        {
-          "word": "ambiguous",
-          "pos": "adj.",
-          "meaning": "模糊的、模稜兩可的"
-        }
-      ]
-    },
-    {
-      "level": "C1",
-      "text": "We must streamline the approval process without compromising security.",
-      "translation": "我們必須在不妥協安全性的前提下簡化審核流程。",
-      "vocab": [
-        {
-          "word": "streamline",
-          "pos": "v.",
-          "meaning": "簡化、優化流程"
-        }
-      ],
-      "grammarNote": "介系詞「without + V-ing」：後面動詞記得加 -ing（如 compromising）。"
-    },
-    {
-      "level": "C1",
-      "text": "Economic uncertainty has prompted firms to scale back hiring.",
-      "translation": "經濟不確定性促使企業縮減徵才規模。",
-      "vocab": [
-        {
-          "word": "uncertainty",
-          "pos": "n.",
-          "meaning": "不確定性"
-        }
-      ],
-      "grammarNote": "搭配詞「prompt sb. to V」＝促使某人做某事；「scale back」＝縮減。"
-    },
-    {
-      "level": "C1",
-      "text": "The policy proved remarkably effective at curbing emissions.",
-      "translation": "這項政策被證明在抑制排放方面非常有效。",
-      "vocab": [
-        {
-          "word": "curb",
-          "pos": "v.",
-          "meaning": "抑制、控制"
-        }
-      ],
-      "grammarNote": "「effective at + V-ing」：effecive at 後面接動名詞（curbing）。"
     },
     {
       "level": "C2",
@@ -526,45 +327,315 @@
           "meaning": "地鐵"
         }
       ]
+    },
+    {
+      "level": "A1",
+      "text": "I usually buy fresh fruit at the market.",
+      "translation": "我通常在市場買新鮮水果。",
+      "vocab": [
+        {
+          "word": "fresh",
+          "pos": "adj.",
+          "meaning": "新鮮的"
+        },
+        {
+          "word": "market",
+          "pos": "n.",
+          "meaning": "市場"
+        }
+      ],
+      "grammarNote": "at the market 常連讀成 /æt ðə ˈmɑːrkɪt/，注意介系詞 at 弱讀。"
+    },
+    {
+      "level": "A2",
+      "text": "Don't forget to lock the front door before you leave.",
+      "translation": "出門前別忘記鎖上前門。",
+      "vocab": [
+        {
+          "word": "lock",
+          "pos": "v.",
+          "meaning": "鎖上"
+        },
+        {
+          "word": "front door",
+          "pos": "phr.",
+          "meaning": "前門"
+        }
+      ],
+      "grammarNote": "Don't forget to V 連讀時 forget 的 t 常省略；before you leave 連貫輕讀。"
+    },
+    {
+      "level": "B1",
+      "text": "Could you drop by my desk before the afternoon meeting?",
+      "translation": "下午開會前你可以順道來我座位一下嗎？",
+      "vocab": [
+        {
+          "word": "drop by",
+          "pos": "phr. v.",
+          "meaning": "順道拜訪、過來一下"
+        },
+        {
+          "word": "desk",
+          "pos": "n.",
+          "meaning": "辦公桌"
+        }
+      ],
+      "grammarNote": "drop by 雙唇音連讀，p 音不爆破直接接 b；before the 常輕讀帶過。"
+    },
+    {
+      "level": "B1",
+      "text": "Let's wrap up the discussion so everyone can head home early.",
+      "translation": "我們把討論收個尾吧，這樣大家就能早點回家。",
+      "vocab": [
+        {
+          "word": "wrap up",
+          "pos": "phr. v.",
+          "meaning": "收尾、結束"
+        },
+        {
+          "word": "head home",
+          "pos": "phr.",
+          "meaning": "回家"
+        }
+      ],
+      "grammarNote": "wrap up 連讀成 /ræpʌp/；so 表目的「以便……」，語流中常輕讀。"
+    },
+    {
+      "level": "B1",
+      "text": "I need to drop off this package before the post office closes.",
+      "translation": "我得在郵局關門前把這個包裹拿去寄。",
+      "vocab": [
+        {
+          "word": "drop off",
+          "pos": "phr. v.",
+          "meaning": "順路送去、放下"
+        },
+        {
+          "word": "package",
+          "pos": "n.",
+          "meaning": "包裹"
+        }
+      ],
+      "grammarNote": "drop off 連讀成 /drɑːpɔːf/；need to 常弱讀成 /niːtə/。"
+    },
+    {
+      "level": "B1",
+      "text": "The train was crowded, so I had to stand the entire trip.",
+      "translation": "火車太擠了，所以我整趟車程都得站著。",
+      "vocab": [
+        {
+          "word": "crowded",
+          "pos": "adj.",
+          "meaning": "擁擠的"
+        },
+        {
+          "word": "entire",
+          "pos": "adj.",
+          "meaning": "整個的"
+        }
+      ],
+      "grammarNote": "had to 常連讀成 /hætə/；the entire 因母音相接，the 讀作 /ði/。"
+    },
+    {
+      "level": "B2",
+      "text": "Let's follow up with the supplier before placing the next order.",
+      "translation": "在下一次下單前，我們先跟供應商追蹤進度吧。",
+      "vocab": [
+        {
+          "word": "follow up",
+          "pos": "phr. v.",
+          "meaning": "跟進、追蹤"
+        },
+        {
+          "word": "supplier",
+          "pos": "n.",
+          "meaning": "供應商"
+        }
+      ],
+      "grammarNote": "follow up with sb. 搭配「before + V-ing」；follow up 連讀易被聽成單一字詞。"
+    },
+    {
+      "level": "B2",
+      "text": "We should iron out the minor details before signing the agreement.",
+      "translation": "我們應該在簽署協議前把小細節處理妥當。",
+      "vocab": [
+        {
+          "word": "iron out",
+          "pos": "phr. v.",
+          "meaning": "解決、消除（小問題）"
+        },
+        {
+          "word": "agreement",
+          "pos": "n.",
+          "meaning": "協議"
+        }
+      ],
+      "grammarNote": "iron out（/ˈaɪərn aʊt/）連讀流暢；搭配「before + V-ing（signing）」。"
+    },
+    {
+      "level": "B2",
+      "text": "Please keep me posted if anything changes with the delivery schedule.",
+      "translation": "如果配送時程有任何變動，請隨時讓我知道。",
+      "vocab": [
+        {
+          "word": "keep me posted",
+          "pos": "phr.",
+          "meaning": "隨時告知我最新進度"
+        },
+        {
+          "word": "schedule",
+          "pos": "n.",
+          "meaning": "時程表"
+        }
+      ],
+      "grammarNote": "keep me posted 為高頻職場片語；if anything 常連讀成 /ɪfˈenɪθɪŋ/。"
+    },
+    {
+      "level": "B2",
+      "text": "The team decided to roll out the new feature gradually across regions.",
+      "translation": "團隊決定在各地區逐步推出這項新功能。",
+      "vocab": [
+        {
+          "word": "roll out",
+          "pos": "phr. v.",
+          "meaning": "推出、上線"
+        },
+        {
+          "word": "gradually",
+          "pos": "adv.",
+          "meaning": "逐步地"
+        }
+      ],
+      "grammarNote": "roll out 連讀成 /roʊlaʊt/；gradually 語速快時中間母音容易弱化。"
+    },
+    {
+      "level": "C1",
+      "text": "The sudden shortfall largely stemmed from disruptions in the supply chain.",
+      "translation": "這波突如其來的短缺主要源於供應鏈中斷。",
+      "vocab": [
+        {
+          "word": "shortfall",
+          "pos": "n.",
+          "meaning": "短缺、不足額"
+        },
+        {
+          "word": "stem from",
+          "pos": "phr. v.",
+          "meaning": "源於、來自"
+        }
+      ],
+      "grammarNote": "stem from 搭配過去式 stemmed from，d 與 f 連讀時 d 音極輕易漏聽。"
+    },
+    {
+      "level": "C1",
+      "text": "Long-term recovery will hinge on restoring confidence among small businesses.",
+      "translation": "長期的復甦將取決於能否恢復中小企業的信心。",
+      "vocab": [
+        {
+          "word": "hinge on",
+          "pos": "phr. v.",
+          "meaning": "取決於"
+        },
+        {
+          "word": "restore",
+          "pos": "v.",
+          "meaning": "恢復、重建"
+        }
+      ],
+      "grammarNote": "hinge on + V-ing（取決於……）常連讀成 /hɪndʒɑːn/，注意後接動名詞 restoring。"
+    },
+    {
+      "level": "C1",
+      "text": "Auditors scrutinized the financial disclosures for any signs of compliance gaps.",
+      "translation": "稽核人員仔細審查了財務揭露資料，以確認是否存在合規漏洞。",
+      "vocab": [
+        {
+          "word": "scrutinize",
+          "pos": "v.",
+          "meaning": "仔細審查"
+        },
+        {
+          "word": "compliance",
+          "pos": "n.",
+          "meaning": "合規、遵循法規"
+        }
+      ],
+      "grammarNote": "scrutinized 結尾 -ed 接 the 時幾乎不爆破；for any signs of 連讀節奏緊湊。"
+    },
+    {
+      "level": "C1",
+      "text": "Policymakers struggled to reconcile rapid growth with strict environmental targets.",
+      "translation": "決策者很難在高速成長與嚴格環保目標之間取得平衡。",
+      "vocab": [
+        {
+          "word": "reconcile",
+          "pos": "v.",
+          "meaning": "調和、兼顧"
+        },
+        {
+          "word": "strict",
+          "pos": "adj.",
+          "meaning": "嚴格的"
+        }
+      ],
+      "grammarNote": "reconcile A with B（兼顧 A 與 B）；struggled to 中 d 與 t 合併發音。"
+    },
+    {
+      "level": "C1",
+      "text": "Proactive maintenance helps mitigate the risk of costly equipment failures.",
+      "translation": "主動式維護有助於降低昂貴設備故障的風險。",
+      "vocab": [
+        {
+          "word": "proactive",
+          "pos": "adj.",
+          "meaning": "主動的、超前部署的"
+        },
+        {
+          "word": "mitigate",
+          "pos": "v.",
+          "meaning": "減緩、降低"
+        }
+      ],
+      "grammarNote": "mitigate the risk of（降低……風險）為高頻搭配；risk of 連讀成 /rɪskəv/。"
+    },
+    {
+      "level": "C1",
+      "text": "The revised framework aims to bridge the gap between research and practice.",
+      "translation": "修訂後的架構旨在弭平研究與實務之間的落差。",
+      "vocab": [
+        {
+          "word": "framework",
+          "pos": "n.",
+          "meaning": "架構、框架"
+        },
+        {
+          "word": "bridge the gap",
+          "pos": "phr.",
+          "meaning": "弭平落差"
+        }
+      ],
+      "grammarNote": "bridge the gap between A and B 為固定搭配；aims to 連讀近似 /eɪmstə/。"
+    },
+    {
+      "level": "C1",
+      "text": "Emerging technologies now account for a substantial share of annual revenue.",
+      "translation": "新興科技如今佔了年度營收相當大的比例。",
+      "vocab": [
+        {
+          "word": "account for",
+          "pos": "phr. v.",
+          "meaning": "佔（比例）、解釋"
+        },
+        {
+          "word": "substantial",
+          "pos": "adj.",
+          "meaning": "可觀的、大幅的"
+        }
+      ],
+      "grammarNote": "account for（佔……比例）中 t 常失爆；share of 連讀順滑，注意 a 弱讀。"
     }
   ],
   "ja": [
-    {
-      "level": "B1 (N3)",
-      "text": "予約の時間を変更したい場合は、前日までにご連絡ください。",
-      "translation": "若想變更預約時間，請於前一天前與我們聯繫。",
-      "vocab": [
-        {
-          "word": "変更",
-          "pos": "へんこう",
-          "meaning": "變更、修改"
-        }
-      ]
-    },
-    {
-      "level": "B1 (N3)",
-      "text": "新しいカフェは駅から少し離れていますが、いつも混んでいます。",
-      "translation": "那間新咖啡廳雖然離車站有點距離，但總是人很多。",
-      "vocab": [
-        {
-          "word": "離れて",
-          "pos": "はなれて",
-          "meaning": "距離遠、分開"
-        }
-      ]
-    },
-    {
-      "level": "B1 (N3)",
-      "text": "新しいシステムに慣れるまで、もう少し時間がかかりそうです。",
-      "translation": "看起來還要再花一點時間才能習慣新系統。",
-      "vocab": [
-        {
-          "word": "慣れる",
-          "pos": "なれる",
-          "meaning": "習慣、熟悉"
-        }
-      ]
-    },
     {
       "level": "B1 (N3)",
       "text": "雨が降りそうなので、傘を持って出かけたほうがいいですよ。",
@@ -577,19 +648,6 @@
         }
       ],
       "grammarNote": "「〜ので」表示客觀原因（比「から」語氣更柔和禮貌）。"
-    },
-    {
-      "level": "B1 (N3)",
-      "text": "明日のプレゼンの準備が、まだ半分くらいしか終わっていません。",
-      "translation": "明天簡報的準備，目前只完成了大約一半。",
-      "vocab": [
-        {
-          "word": "半分",
-          "pos": "はんぶん",
-          "meaning": "一半"
-        }
-      ],
-      "grammarNote": "「〜しか＋否定」表示「只……、僅僅……」（後面一定要接否定）。"
     },
     {
       "level": "A1 (N5)",
@@ -648,93 +706,6 @@
           "word": "図書館",
           "pos": "としょかん",
           "meaning": "圖書館"
-        }
-      ]
-    },
-    {
-      "level": "A2 (N4)",
-      "text": "明日の午前中に荷物が届く予定です。",
-      "translation": "包裹預定在明天上午送達。",
-      "vocab": [
-        {
-          "word": "届く",
-          "pos": "とどく",
-          "meaning": "送達、寄到"
-        }
-      ]
-    },
-    {
-      "level": "A2 (N4)",
-      "text": "風邪をひかないように気をつけてください。",
-      "translation": "請小心不要感冒了。",
-      "vocab": [
-        {
-          "word": "風邪",
-          "pos": "かぜ",
-          "meaning": "感冒"
-        }
-      ],
-      "grammarNote": "「〜ように」表示目標、習慣或提醒「為了／小心不要……」。"
-    },
-    {
-      "level": "A2 (N4)",
-      "text": "この道は夜になると少し暗くなります。",
-      "translation": "這條路一到晚上就會變得有點暗。",
-      "vocab": [
-        {
-          "word": "暗い",
-          "pos": "くらい",
-          "meaning": "暗的"
-        }
-      ]
-    },
-    {
-      "level": "A2 (N4)",
-      "text": "仕事が終わってから、ジムへ行くつもりです。",
-      "translation": "我打算下班後去健身房。",
-      "vocab": [
-        {
-          "word": "終わる",
-          "pos": "おわる",
-          "meaning": "結束"
-        }
-      ],
-      "grammarNote": "V辭書形＋「つもりです」表示打算／計畫做某事。"
-    },
-    {
-      "level": "A2 (N4)",
-      "text": "新しいパソコンの使い方を教えてもらいました。",
-      "translation": "請別人教我新電腦的使用方法了。",
-      "vocab": [
-        {
-          "word": "使い方",
-          "pos": "つかいかた",
-          "meaning": "使用方法"
-        }
-      ],
-      "grammarNote": "「Vて＋もらう」表示「請別人為自己做某事」。"
-    },
-    {
-      "level": "A2 (N4)",
-      "text": "週末に家族と海を見に行きました。",
-      "translation": "週末我和家人去看海了。",
-      "vocab": [
-        {
-          "word": "家族",
-          "pos": "かぞく",
-          "meaning": "家人"
-        }
-      ]
-    },
-    {
-      "level": "B1 (N3)",
-      "text": "昨日の会議で決まった内容をメールで共有します。",
-      "translation": "我會用電子郵件分享昨天會議決定的內容。",
-      "vocab": [
-        {
-          "word": "共有",
-          "pos": "きょうゆう",
-          "meaning": "共享、分享"
         }
       ]
     },
@@ -861,23 +832,6 @@
         }
       ],
       "grammarNote": "「〜にとどまらず」＝「不僅止於……（還進一步……）」。"
-    },
-    {
-      "level": "B1 (N3)",
-      "text": "週末は家でゆっくり休んで、疲れを取りたいです。",
-      "translation": "週末想在家好好休息，消除疲勞。",
-      "vocab": [
-        {
-          "word": "ゆっくり",
-          "pos": "副詞",
-          "meaning": "好好地、慢慢地"
-        },
-        {
-          "word": "疲れ",
-          "pos": "つかれ",
-          "meaning": "疲勞"
-        }
-      ]
     },
     {
       "level": "B1 (N3)",
@@ -1064,82 +1018,261 @@
           "meaning": "檢討、研議"
         }
       ]
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "明日の朝は早いので、今夜は早めに寝ます。",
+      "translation": "明天早上要早起，所以今晚會早點睡。",
+      "vocab": [
+        {
+          "word": "早めに",
+          "pos": "はやめに",
+          "meaning": "提早一點"
+        },
+        {
+          "word": "今夜",
+          "pos": "こんや",
+          "meaning": "今晚"
+        }
+      ],
+      "grammarNote": "「〜ので」接在い形容詞後表自然原因；「早めに」表比平常更早一點。"
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "駅の前で友達を十分くらい待ちました。",
+      "translation": "我在車站前等了朋友大概十分鐘。",
+      "vocab": [
+        {
+          "word": "待つ",
+          "pos": "まつ",
+          "meaning": "等待"
+        },
+        {
+          "word": "くらい",
+          "pos": "助詞",
+          "meaning": "大約、左右"
+        }
+      ],
+      "grammarNote": "「時間＋くらい」表大約的時間長度；動作發生地點使用助詞「で」。"
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "このアプリの画面はとても見やすいと思います。",
+      "translation": "我覺得這個應用程式的畫面非常好閱讀。",
+      "vocab": [
+        {
+          "word": "画面",
+          "pos": "がめん",
+          "meaning": "畫面、螢幕"
+        },
+        {
+          "word": "見やすい",
+          "pos": "みやすい",
+          "meaning": "容易看的、好辨識的"
+        }
+      ],
+      "grammarNote": "「Vます形去掉ます＋やすい」表示「容易……、方便……」。"
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "雨がやんだら、近所のスーパーへ買い物に行きます。",
+      "translation": "等雨停了，我就去附近的超市買東西。",
+      "vocab": [
+        {
+          "word": "やむ",
+          "pos": "動詞",
+          "meaning": "（雨、風）停歇"
+        },
+        {
+          "word": "近所",
+          "pos": "きんじょ",
+          "meaning": "附近、鄰近地區"
+        }
+      ],
+      "grammarNote": "「Vた形＋ら」表示「如果／等……之後」的條件或時間順序。"
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "週末に部屋の掃除をしてから、映画を見ました。",
+      "translation": "週末打掃完房間後，我看了電影。",
+      "vocab": [
+        {
+          "word": "掃除",
+          "pos": "そうじ",
+          "meaning": "打掃"
+        },
+        {
+          "word": "映画",
+          "pos": "えいが",
+          "meaning": "電影"
+        }
+      ],
+      "grammarNote": "「Vて形＋から」表示做完前一個動作之後，接著做下一個動作。"
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "分からないことがあったら、いつでも聞いてくださいね。",
+      "translation": "如果有不懂的地方，隨時都可以問喔。",
+      "vocab": [
+        {
+          "word": "いつでも",
+          "pos": "副詞",
+          "meaning": "隨時、無論何時"
+        },
+        {
+          "word": "聞く",
+          "pos": "きく",
+          "meaning": "詢問、聽"
+        }
+      ],
+      "grammarNote": "「〜たら」表假設條件；「Vてくださいね」為親切溫和的請求語氣。"
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "仕事帰りに駅前で温かいコーヒーを買いました。",
+      "translation": "下班回家的路上，我在車站前買了熱咖啡。",
+      "vocab": [
+        {
+          "word": "仕事帰り",
+          "pos": "しごとがえり",
+          "meaning": "下班回家路上"
+        },
+        {
+          "word": "温かい",
+          "pos": "あたたかい",
+          "meaning": "溫熱的"
+        }
+      ],
+      "grammarNote": "「名詞＋帰りに」表示「在……回程順路時」。"
+    },
+    {
+      "level": "A2 (N4)",
+      "text": "来週の試験に向けて、毎日少しずつ復習しています。",
+      "translation": "為了下週的考試，我每天都一點一點地複習。",
+      "vocab": [
+        {
+          "word": "試験",
+          "pos": "しけん",
+          "meaning": "考試"
+        },
+        {
+          "word": "復習する",
+          "pos": "ふくしゅうする",
+          "meaning": "複習"
+        }
+      ],
+      "grammarNote": "「少しずつ」表「一點一點地」；「Vている」表示目前持續中的習慣。"
+    },
+    {
+      "level": "B1 (N3)",
+      "text": "会議が始まる前に、資料をもう一度確認しておきます。",
+      "translation": "會議開始前，我會先把資料再確認一次。",
+      "vocab": [
+        {
+          "word": "資料",
+          "pos": "しりょう",
+          "meaning": "資料、文件"
+        },
+        {
+          "word": "確認する",
+          "pos": "かくにんする",
+          "meaning": "確認"
+        }
+      ],
+      "grammarNote": "「Vておく」表示為了接下來的事情「事先做好某事」。"
+    },
+    {
+      "level": "B1 (N3)",
+      "text": "道が混んでいるかもしれないので、少し早めに出ましょう。",
+      "translation": "路上可能會塞車，我們稍微早點出門吧。",
+      "vocab": [
+        {
+          "word": "混む",
+          "pos": "こむ",
+          "meaning": "擁擠、塞車"
+        },
+        {
+          "word": "かもしれない",
+          "pos": "文法",
+          "meaning": "也許、可能"
+        }
+      ],
+      "grammarNote": "「〜かもしれない」表推測「也許會……」，後接「ので」說明提早出門的理由。"
+    },
+    {
+      "level": "B1 (N3)",
+      "text": "重要なメールを見落とさないように、毎朝チェックしています。",
+      "translation": "為了避免漏看重要郵件，我每天早上都會檢查。",
+      "vocab": [
+        {
+          "word": "見落とす",
+          "pos": "みおとす",
+          "meaning": "漏看、忽略"
+        },
+        {
+          "word": "重要",
+          "pos": "じゅうよう",
+          "meaning": "重要的"
+        }
+      ],
+      "grammarNote": "「Vない形＋ように」表示「為了不要發生某事」的目的句型。"
+    },
+    {
+      "level": "B1 (N3)",
+      "text": "予定より作業が早く終わったので、少し休憩を取ります。",
+      "translation": "因為工作比預定提早結束，我稍微休息一下。",
+      "vocab": [
+        {
+          "word": "作業",
+          "pos": "さぎょう",
+          "meaning": "作業、工作"
+        },
+        {
+          "word": "休憩",
+          "pos": "きゅうけい",
+          "meaning": "休息"
+        }
+      ],
+      "grammarNote": "「名詞＋より」表比較基準「比……更……」；搭配「休憩を取る（休息一下）」。"
+    },
+    {
+      "level": "B2 (N2)",
+      "text": "お客様の要望を踏まえて、提案書の内容を修正しました。",
+      "translation": "考量到客戶的需求，我修改了提案書的內容。",
+      "vocab": [
+        {
+          "word": "踏まえて",
+          "pos": "ふまえて",
+          "meaning": "基於、考量到"
+        },
+        {
+          "word": "修正する",
+          "pos": "しゅうせいする",
+          "meaning": "修改、修正"
+        }
+      ],
+      "grammarNote": "「名詞＋を踏まえて」表示「基於……前提／考量到……再採取行動」（商務高頻）。"
+    },
+    {
+      "level": "B2 (N2)",
+      "text": "詳細が決まり次第、関係者の皆さまへ共有いたします。",
+      "translation": "細節一確定，就會立刻分享給各位相關人員。",
+      "vocab": [
+        {
+          "word": "詳細",
+          "pos": "しょうさい",
+          "meaning": "細節、詳情"
+        },
+        {
+          "word": "関係者",
+          "pos": "かんけいしゃ",
+          "meaning": "相關人員"
+        }
+      ],
+      "grammarNote": "「Vます形去掉ます＋次第」表示「一……就立刻……」，常搭配謙讓語「いたします」。"
     }
   ],
   "de": [
-    {
-      "level": "A1",
-      "text": "Wir treffen uns um acht Uhr vor dem Bahnhof.",
-      "translation": "我們八點在火車站前見面。",
-      "vocab": [
-        {
-          "word": "Bahnhof",
-          "pos": "m.",
-          "meaning": "火車站"
-        }
-      ]
-    },
-    {
-      "level": "A1",
-      "text": "Wann fängt der Film im Kino heute Abend an?",
-      "translation": "今晚電影院的電影幾點開始？",
-      "vocab": [
-        {
-          "word": "anfangen",
-          "pos": "v.",
-          "meaning": "開始（分離動詞）"
-        }
-      ],
-      "grammarNote": "注意分離動詞（如 anfangen → fängt ... an）：前綴 an 會跑到句尾。"
-    },
-    {
-      "level": "A1",
-      "text": "Mein Bruder wohnt seit zwei Jahren in Berlin.",
-      "translation": "我哥哥／弟弟住在柏林兩年了。",
-      "vocab": [
-        {
-          "word": "wohnen",
-          "pos": "v.",
-          "meaning": "居住"
-        }
-      ]
-    },
-    {
-      "level": "A1",
-      "text": "Kannst du mir bitte kurz das Salz geben?",
-      "translation": "可以麻煩你把鹽遞給我一下嗎？",
-      "vocab": [
-        {
-          "word": "Salz",
-          "pos": "n.",
-          "meaning": "鹽"
-        }
-      ]
-    },
-    {
-      "level": "A1",
-      "text": "Wir gehen heute Abend zusammen in ein kleines Café.",
-      "translation": "我們今天晚上一起去一間小咖啡廳。",
-      "vocab": [
-        {
-          "word": "zusammen",
-          "pos": "adv.",
-          "meaning": "一起"
-        }
-      ]
-    },
-    {
-      "level": "A1",
-      "text": "Ich wohne in einer ruhigen Straße in Berlin.",
-      "translation": "我住在柏林一條安靜的街道上。",
-      "vocab": [
-        {
-          "word": "Straße",
-          "pos": "f.",
-          "meaning": "街道"
-        }
-      ]
-    },
     {
       "level": "A1",
       "text": "Hast du morgen Abend Zeit für ein Essen?",
@@ -1164,42 +1297,6 @@
         }
       ],
       "grammarNote": "注意分離動詞（如 ankommen → kommt ... an）：前綴跑到句尾。"
-    },
-    {
-      "level": "A2",
-      "text": "Können wir das Treffen auf nächste Woche verschieben?",
-      "translation": "我們可以把聚會改到下週嗎？",
-      "vocab": [
-        {
-          "word": "verschieben",
-          "pos": "v.",
-          "meaning": "延後、改期"
-        }
-      ]
-    },
-    {
-      "level": "A2",
-      "text": "Ich habe mir gestern eine warme Jacke gekauft.",
-      "translation": "我昨天給自己買了一件暖和的外套。",
-      "vocab": [
-        {
-          "word": "Jacke",
-          "pos": "f.",
-          "meaning": "外套"
-        }
-      ]
-    },
-    {
-      "level": "A2",
-      "text": "Er liest abends gern ein interessantes Buch im Bett.",
-      "translation": "他晚上喜歡在床上看有趣的書。",
-      "vocab": [
-        {
-          "word": "interessant",
-          "pos": "adj.",
-          "meaning": "有趣的"
-        }
-      ]
     },
     {
       "level": "B1",
@@ -1359,24 +1456,6 @@
       ]
     },
     {
-      "level": "A2",
-      "text": "Ich habe heute keine Zeit, weil ich noch arbeiten muss.",
-      "translation": "我今天沒有時間，因為我還得工作。",
-      "vocab": [
-        {
-          "word": "Zeit",
-          "pos": "f.",
-          "meaning": "時間"
-        },
-        {
-          "word": "weil",
-          "pos": "conj.",
-          "meaning": "因為"
-        }
-      ],
-      "grammarNote": "「weil」是從屬連接詞，動詞（muss）要放到句尾。"
-    },
-    {
       "level": "A1",
       "text": "Mein Freund kommt morgen um acht Uhr zu Besuch.",
       "translation": "我的朋友明天早上八點會來拜訪。",
@@ -1394,24 +1473,6 @@
       ]
     },
     {
-      "level": "A2",
-      "text": "Es wäre nett, wenn du mir kurz Bescheid geben könntest.",
-      "translation": "如果你能簡短通知我一聲的話，那就太好了。",
-      "vocab": [
-        {
-          "word": "nett",
-          "pos": "adj.",
-          "meaning": "友善的、不錯的"
-        },
-        {
-          "word": "Bescheid geben",
-          "pos": "phr.",
-          "meaning": "通知、告知"
-        }
-      ],
-      "grammarNote": "「wenn」子句動詞擺句尾；先抓關鍵動詞位置即可。"
-    },
-    {
       "level": "A1",
       "text": "Wir treffen uns am Samstag um zehn Uhr am Bahnhof.",
       "translation": "我們星期六早上十點在火車站見面。",
@@ -1425,23 +1486,6 @@
           "word": "Uhr",
           "pos": "f.",
           "meaning": "點鐘"
-        }
-      ]
-    },
-    {
-      "level": "A2",
-      "text": "Kannst du mir später kurz zeigen, wie das funktioniert?",
-      "translation": "你等一下可以簡單教我這個怎麼操作嗎？",
-      "vocab": [
-        {
-          "word": "später",
-          "pos": "adv.",
-          "meaning": "等一下、稍後"
-        },
-        {
-          "word": "funktionieren",
-          "pos": "v.",
-          "meaning": "運作、有效"
         }
       ]
     },
@@ -1615,6 +1659,222 @@
           "meaning": "提出、引發"
         }
       ]
+    },
+    {
+      "level": "A1",
+      "text": "Ich stehe jeden Morgen um sieben Uhr auf.",
+      "translation": "我每天早上七點起床。",
+      "vocab": [
+        {
+          "word": "aufstehen",
+          "pos": "v.",
+          "meaning": "起床"
+        },
+        {
+          "word": "Morgen",
+          "pos": "m.",
+          "meaning": "早晨"
+        }
+      ],
+      "grammarNote": "分離動詞 aufstehen → stehe ... auf；時間點用介系詞 um。"
+    },
+    {
+      "level": "A1",
+      "text": "Wo kann ich hier eine Fahrkarte kaufen?",
+      "translation": "請問我在這裡哪裡可以買車票？",
+      "vocab": [
+        {
+          "word": "Fahrkarte",
+          "pos": "f.",
+          "meaning": "車票"
+        },
+        {
+          "word": "kaufen",
+          "pos": "v.",
+          "meaning": "購買"
+        }
+      ],
+      "grammarNote": "情態動詞 kann 擺第二位，原形動詞 kaufen 放句尾。"
+    },
+    {
+      "level": "A1",
+      "text": "Ich suche meinen Schlüssel schon seit zehn Minuten.",
+      "translation": "我已經找我的鑰匙找了十分鐘了。",
+      "vocab": [
+        {
+          "word": "Schlüssel",
+          "pos": "m.",
+          "meaning": "鑰匙"
+        },
+        {
+          "word": "suchen",
+          "pos": "v.",
+          "meaning": "尋找"
+        }
+      ],
+      "grammarNote": "suchen 接第四格（meinen Schlüssel）；seit 表「已經……（持續至今）」。"
+    },
+    {
+      "level": "A1",
+      "text": "Wir trinken nach dem Essen noch einen Kaffee.",
+      "translation": "我們飯後還要再喝一杯咖啡。",
+      "vocab": [
+        {
+          "word": "Essen",
+          "pos": "n.",
+          "meaning": "餐點、吃飯"
+        },
+        {
+          "word": "Kaffee",
+          "pos": "m.",
+          "meaning": "咖啡"
+        }
+      ],
+      "grammarNote": "介系詞 nach 固定接第三格（nach dem Essen）；trinken 接第四格（einen Kaffee）。"
+    },
+    {
+      "level": "A2",
+      "text": "Kannst du mich heute Abend vom Flughafen abholen?",
+      "translation": "你今天晚上可以去機場接我嗎？",
+      "vocab": [
+        {
+          "word": "Flughafen",
+          "pos": "m.",
+          "meaning": "機場"
+        },
+        {
+          "word": "abholen",
+          "pos": "v.",
+          "meaning": "去接（人／物）"
+        }
+      ],
+      "grammarNote": "有情態動詞 kannst 時，分離動詞 abholen 保持完整原形放句尾。"
+    },
+    {
+      "level": "A2",
+      "text": "Ich bringe morgen einen Kuchen zur Party mit.",
+      "translation": "我明天會帶一個蛋糕去派對。",
+      "vocab": [
+        {
+          "word": "Kuchen",
+          "pos": "m.",
+          "meaning": "蛋糕"
+        },
+        {
+          "word": "mitbringen",
+          "pos": "v.",
+          "meaning": "隨身攜帶、帶來"
+        }
+      ],
+      "grammarNote": "分離動詞 mitbringen → bringe ... mit，前綴 mit 移到句尾。"
+    },
+    {
+      "level": "A2",
+      "text": "Wir bleiben zu Hause, weil es draußen regnet.",
+      "translation": "我們待在家裡，因為外面在下雨。",
+      "vocab": [
+        {
+          "word": "draußen",
+          "pos": "adv.",
+          "meaning": "在外面"
+        },
+        {
+          "word": "regnen",
+          "pos": "v.",
+          "meaning": "下雨"
+        }
+      ],
+      "grammarNote": "短 weil 子句練習：weil 引導的從句動詞（regnet）放最後。"
+    },
+    {
+      "level": "A2",
+      "text": "Ich habe gestern meinen Regenschirm im Bus vergessen.",
+      "translation": "我昨天把雨傘忘在公車上了。",
+      "vocab": [
+        {
+          "word": "Regenschirm",
+          "pos": "m.",
+          "meaning": "雨傘"
+        },
+        {
+          "word": "Bus",
+          "pos": "m.",
+          "meaning": "公車"
+        }
+      ],
+      "grammarNote": "現在完成式「habe ... vergessen」成框形結構；im = in dem（第三格靜態位置）。"
+    },
+    {
+      "level": "A2",
+      "text": "Mach bitte das Licht an, es ist schon dunkel.",
+      "translation": "請把燈打開，天已經黑了。",
+      "vocab": [
+        {
+          "word": "Licht",
+          "pos": "n.",
+          "meaning": "燈光"
+        },
+        {
+          "word": "dunkel",
+          "pos": "adj.",
+          "meaning": "昏暗的、黑的"
+        }
+      ],
+      "grammarNote": "祈使句配分離動詞 anmachen → Mach ... an，前綴 an 移至分句尾。"
+    },
+    {
+      "level": "A2",
+      "text": "Ich freue mich schon sehr auf den Urlaub.",
+      "translation": "我已經非常期待假期了。",
+      "vocab": [
+        {
+          "word": "Urlaub",
+          "pos": "m.",
+          "meaning": "假期、休假"
+        },
+        {
+          "word": "freuen",
+          "pos": "v.",
+          "meaning": "高興、期待"
+        }
+      ],
+      "grammarNote": "固定搭配「sich freuen auf + 第四格（den Urlaub）」表示期待未來某事。"
+    },
+    {
+      "level": "A2",
+      "text": "Können Sie mir bitte den Weg zum Museum erklären?",
+      "translation": "請問您可以告訴我怎麼去博物館嗎？",
+      "vocab": [
+        {
+          "word": "Weg",
+          "pos": "m.",
+          "meaning": "路、路線"
+        },
+        {
+          "word": "erklären",
+          "pos": "v.",
+          "meaning": "解釋、說明"
+        }
+      ],
+      "grammarNote": "禮貌問路句型「Können Sie mir ... erklären?」，原形動詞 erklären 置於句尾。"
+    },
+    {
+      "level": "A2",
+      "text": "Ich glaube, dass der Zug heute etwas Verspätung hat.",
+      "translation": "我想這班火車今天有點誤點。",
+      "vocab": [
+        {
+          "word": "Verspätung",
+          "pos": "f.",
+          "meaning": "誤點、延遲"
+        },
+        {
+          "word": "glauben",
+          "pos": "v.",
+          "meaning": "認為、相信"
+        }
+      ],
+      "grammarNote": "從屬連接詞 dass 引導子句，助動詞 hat 移到句尾；-ung 結尾名詞皆為陰性（die）。"
     }
   ]
 }
