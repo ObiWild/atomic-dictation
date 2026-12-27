@@ -232,49 +232,123 @@
     return `<span class="de-article ${info.cls}">${info.article}</span>`;
   }
 
-  function buildClozeDisplay(sentenceText, targetWord, lang) {
+  const JA_GODAN_ROW = {
+    'う': '[わいうえおっ]',
+    'く': '[かきくけこい]',
+    'ぐ': '[がぎぐげごい]',
+    'す': '[さしすせそ]',
+    'つ': '[たちつてとっ]',
+    'ぬ': '[なにぬねのん]',
+    'ぶ': '[ばびぶべぼん]',
+    'む': '[まみむめもん]',
+    'る': '[らりるれろっ]'
+  };
+  const JA_ICHIDAN_BEFORE_RU = /[えけげせぜてでねへべぺめれいきぎしじちぢにひびぴみり]$/;
+
+  /**
+   * Strict cloze matcher: never chops pure-kanji nouns (e.g. 今度 != 今日)
+   * and returns both the cloze display and ALL accepted answer forms
+   * (surface form heard in sentence AND dictionary form stored in vocab).
+   */
+  function matchClozeInSentence(sentenceText, targetWord, lang) {
     const txt = String(sentenceText || '');
     const w = String(targetWord || '').trim();
-    if (!txt || !w) return txt;
+    if (!txt || !w) return null;
 
-    // 1. Japanese: exact match, then stem matching
+    // 1. Japanese: exact match first, then strict grammatical inflection only
     if (lang === 'ja') {
       if (txt.includes(w)) {
-        return txt.replace(w, '＿＿＿＿');
+        return {
+          cloze: txt.replace(w, '＿＿＿＿'),
+          matchedText: w,
+          acceptedForms: [w]
+        };
       }
-      // Common Japanese verb/grammar stems (e.g. ようにする -> ようにし, 続く -> 続, 届く -> 届, 慣れる -> 慣れ)
-      const candidates = [];
-      if (w.endsWith('する') && w.length > 2) candidates.push(w.slice(0, -2) + 'し', w.slice(0, -2) + 'さ', w.slice(0, -2));
-      if (w.length >= 2) {
-        candidates.push(w.slice(0, -1));
+      // Suru-verb / grammar ending in する (e.g. ようにする -> ようにしています)
+      // Requires the verb part [しさすせ] so "ように、" does NOT match "ようにする"
+      if (w.endsWith('する') && w.length >= 4) {
+        const base = w.slice(0, -2);
+        const suruRe = new RegExp(
+          `${escapeRegExp(base)}(?:して(?:い(?:ます|る|た|ました|ません|なかった))?|した|します|しました|しません|しない|し|さ(?:れ|せ)?|せ)`
+        );
+        const m = txt.match(suruRe);
+        if (m) {
+          return {
+            cloze: txt.replace(m[0], '＿＿＿＿'),
+            matchedText: m[0],
+            acceptedForms: [m[0], w]
+          };
+        }
+        return null;
       }
-      if (w.length >= 3) {
-        candidates.push(w.slice(0, -2));
-      }
-      for (const stem of candidates) {
-        if (stem && stem.length >= 1 && txt.includes(stem)) {
-          // Blank the stem + trailing hiragana inflection if adjacent
-          const re = new RegExp(escapeRegExp(stem) + '[ぁ-ん]{0,2}');
-          const replaced = txt.replace(re, '＿＿＿＿');
-          if (replaced !== txt) return replaced;
+
+      const lastChar = w.slice(-1);
+      const hasKanji = /[\u4e00-\u9fff]/.test(w);
+      if ((w.length >= 3 || hasKanji) && (lastChar === 'い' || JA_GODAN_ROW[lastChar])) {
+        const stem = w.slice(0, -1);
+        if (!stem) return null;
+        if (lastChar === 'い' && w.length >= 3) {
+          const adjRe = new RegExp(`${escapeRegExp(stem)}(?:かった|くて|くない|く|い)`);
+          const m = txt.match(adjRe);
+          if (m) {
+            return {
+              cloze: txt.replace(m[0], '＿＿＿＿'),
+              matchedText: m[0],
+              acceptedForms: [m[0], w]
+            };
+          }
+          return null;
+        }
+        if (JA_GODAN_ROW[lastChar]) {
+          const rowPat = (lastChar === 'る' && JA_ICHIDAN_BEFORE_RU.test(stem))
+            ? '(?:[らりるれろっ]?)'
+            : JA_GODAN_ROW[lastChar];
+          const auxPat = '(?:てい(?:ます|る|た|ました)|ます|ました|ません|て|た|ない)';
+          const verbRe = new RegExp(
+            lastChar === 'る' && JA_ICHIDAN_BEFORE_RU.test(stem)
+              ? `${escapeRegExp(stem)}(?:${JA_GODAN_ROW['る']}${auxPat}?|${auxPat})`
+              : `${escapeRegExp(stem)}${rowPat}${auxPat}?`
+          );
+          const m = txt.match(verbRe);
+          if (m && m[0] !== stem) {
+            return {
+              cloze: txt.replace(m[0], '＿＿＿＿'),
+              matchedText: m[0],
+              acceptedForms: [m[0], w]
+            };
+          }
         }
       }
-      return txt;
+      // Never chop pure-kanji nouns (e.g. 今度, 延期, 共有)
+      return null;
     }
 
     // 2. Exact word boundary match (EN / DE)
     const exactRe = new RegExp(`\\b${escapeRegExp(w)}\\b`, 'i');
-    if (exactRe.test(txt)) return txt.replace(exactRe, '______');
+    const exactM = txt.match(exactRe);
+    if (exactM) {
+      return {
+        cloze: txt.replace(exactRe, '______'),
+        matchedText: exactM[0],
+        acceptedForms: exactM[0].toLowerCase() === w.toLowerCase() ? [w] : [exactM[0], w]
+      };
+    }
 
-    // 3. Strip leading German article when word is stored as "die Jacke"
+    // 3. German: strip article, separable verbs, and regular verb conjugations
     if (lang === 'de') {
       const stripped = w.replace(/^(der|die|das)\s+/i, '').trim();
       if (stripped && stripped !== w) {
         const stRe = new RegExp(`\\b${escapeRegExp(stripped)}\\b`, 'i');
-        if (stRe.test(txt)) return txt.replace(stRe, '______');
+        const stM = txt.match(stRe);
+        if (stM) {
+          return {
+            cloze: txt.replace(stRe, '______'),
+            matchedText: stM[0],
+            acceptedForms: [stM[0], stripped, w]
+          };
+        }
       }
 
-      // 4. German separable verbs (e.g. anfangen -> "fängt ... an", anrufen -> "ruft ... an", abschließen -> "schließt ... ab")
       const lowerW = stripped.toLowerCase();
       for (const prefix of DE_SEPARABLE_PREFIXES) {
         if (lowerW.startsWith(prefix) && lowerW.length > prefix.length + 3) {
@@ -282,21 +356,44 @@
           if (stem.endsWith('en')) stem = stem.slice(0, -2);
           else if (stem.endsWith('n')) stem = stem.slice(0, -1);
           if (stem.length >= 3) {
-            // Match umlaut vowel shifts (a->ä, o->ö, u->ü) in stem
             const stemPattern = escapeRegExp(stem)
               .replace(/a/g, '[aä]')
               .replace(/o/g, '[oö]')
               .replace(/u/g, '[uü]');
             const sepRe = new RegExp(`\\b(${stemPattern}[a-zäöüß]{0,4})\\b([\\s\\S]*?)\\b(${escapeRegExp(prefix)})\\b(?=[\\s.!?,;:]|$)`, 'i');
-            if (sepRe.test(txt)) {
-              return txt.replace(sepRe, '______$2___');
+            const sepM = txt.match(sepRe);
+            if (sepM) {
+              return {
+                cloze: txt.replace(sepRe, '______$2___'),
+                matchedText: `${sepM[1]} ... ${sepM[3]}`,
+                acceptedForms: [w, `${sepM[1]} ${sepM[3]}`, sepM[1]]
+              };
             }
           }
         }
       }
+
+      // Regular German verb conjugation (e.g. wohnen -> wohnt)
+      if (lowerW.endsWith('en') && lowerW.length >= 5) {
+        const stem = lowerW.slice(0, -2);
+        const stemPattern = escapeRegExp(stem)
+          .replace(/a/g, '[aä]')
+          .replace(/o/g, '[oö]')
+          .replace(/u/g, '[uü]');
+        const conjRe = new RegExp(`\\b(${stemPattern}(?:e|st|t|en|te|ten))\\b`, 'i');
+        const conjM = txt.match(conjRe);
+        if (conjM) {
+          return {
+            cloze: txt.replace(conjRe, '______'),
+            matchedText: conjM[0],
+            acceptedForms: [conjM[0], w]
+          };
+        }
+      }
+      return null;
     }
 
-    // 5. English inflections (single word or phrasal verb first token)
+    // 4. English inflections (single word or 2-word phrasal verb) — no arbitrary substring chopping
     if (lang === 'en') {
       const parts = w.split(/\s+/);
       if (parts.length === 1 && w.length >= 3) {
@@ -304,21 +401,62 @@
         if (w.endsWith('e') && w.length >= 4) base = `${escapeRegExp(w.slice(0, -1))}e?`;
         else if (w.endsWith('y') && w.length >= 4) base = `${escapeRegExp(w.slice(0, -1))}(?:y|ie)`;
         const infRe = new RegExp(`\\b${base}(?:s|es|d|ed|ing)?\\b`, 'i');
-        if (infRe.test(txt)) return txt.replace(infRe, '______');
+        const infM = txt.match(infRe);
+        if (infM) {
+          return {
+            cloze: txt.replace(infRe, '______'),
+            matchedText: infM[0],
+            acceptedForms: [infM[0], w]
+          };
+        }
       } else if (parts.length === 2 && parts[0].length >= 2) {
         let vBase = escapeRegExp(parts[0]);
         if (parts[0].endsWith('e') && parts[0].length >= 4) vBase = `${escapeRegExp(parts[0].slice(0, -1))}e?`;
         const phrRe = new RegExp(`\\b${vBase}(?:s|es|d|ed|ing)?\\s+${escapeRegExp(parts[1])}\\b`, 'i');
-        if (phrRe.test(txt)) return txt.replace(phrRe, '______');
+        const phrM = txt.match(phrRe);
+        if (phrM) {
+          return {
+            cloze: txt.replace(phrRe, '______'),
+            matchedText: phrM[0],
+            acceptedForms: [phrM[0], w]
+          };
+        }
       }
     }
 
-    // 6. Fallback case-insensitive substring match
-    const idx = txt.toLowerCase().indexOf(w.toLowerCase());
-    if (idx !== -1) {
-      return txt.slice(0, idx) + '______' + txt.slice(idx + w.length);
+    return null;
+  }
+
+  function buildClozeDisplay(sentenceText, targetWord, lang) {
+    const res = matchClozeInSentence(sentenceText, targetWord, lang);
+    return res ? res.cloze : String(sentenceText || '');
+  }
+
+  function isQuizAnswerMatch(userRaw, quizItemObj, sentenceObj) {
+    if (!quizItemObj) return false;
+    const lang = quizItemObj.lang;
+    const candidates = [quizItemObj.word];
+    if (sentenceObj && Array.isArray(sentenceObj.acceptedForms)) {
+      sentenceObj.acceptedForms.forEach((f) => {
+        if (f && !candidates.includes(f)) candidates.push(f);
+      });
     }
-    return txt;
+    const bareUserDe = lang === 'de'
+      ? normalizeForCompare(String(userRaw || '').replace(/^(der|die|das)\s+/i, ''), 'de')
+      : '';
+    for (const cand of candidates) {
+      const targetNorm = normalizeForCompare(cand, lang);
+      let ansNorm = normalizeForCompare(userRaw, lang);
+      if (lang === 'ja') {
+        ansNorm = applyValidJaKanjiEquivalence(ansNorm, targetNorm);
+      }
+      if (ansNorm && ansNorm === targetNorm) return true;
+      if (lang === 'de') {
+        const bareCand = normalizeForCompare(String(cand || '').replace(/^(der|die|das)\s+/i, ''), 'de');
+        if (bareUserDe && bareUserDe === bareCand) return true;
+      }
+    }
+    return false;
   }
 
   function mergeHistoryRecords(baseHistory, incomingHistory) {
@@ -457,6 +595,8 @@
       applyValidJaKanjiEquivalence,
       normalizeJaNumbers,
       buildClozeDisplay,
+      matchClozeInSentence,
+      isQuizAnswerMatch,
       mergeCloudIntoLocal,
       computeMastery,
       getDeArticleInfo,
@@ -1187,17 +1327,29 @@
   function findClozeSentence(v) {
     const src = findSourceSentence(v);
     if (src && hasAudioForText(src.text)) {
-      const cloze = buildClozeDisplay(src.text, v.word, v.lang);
-      if (cloze !== src.text) {
-        return { text: src.text, translation: src.translation || '', cloze };
+      const m = matchClozeInSentence(src.text, v.word, v.lang);
+      if (m) {
+        return {
+          text: src.text,
+          translation: src.translation || '',
+          cloze: m.cloze,
+          matchedText: m.matchedText,
+          acceptedForms: m.acceptedForms
+        };
       }
     }
 
     for (const s of (SENTENCE_BANK[v.lang] || [])) {
       if (!hasAudioForText(s.text)) continue;
-      const cloze = buildClozeDisplay(s.text, v.word, v.lang);
-      if (cloze !== s.text) {
-        return { text: s.text, translation: s.translation || '', cloze };
+      const m = matchClozeInSentence(s.text, v.word, v.lang);
+      if (m) {
+        return {
+          text: s.text,
+          translation: s.translation || '',
+          cloze: m.cloze,
+          matchedText: m.matchedText,
+          acceptedForms: m.acceptedForms
+        };
       }
     }
     return null;
@@ -1643,7 +1795,10 @@
       playWordBtn.classList.remove('hidden');
       clozeBox.textContent = quizSentenceObj.cloze;
       clozeBox.classList.remove('hidden');
-      document.getElementById('quiz-lang-label').textContent = `${langName} · 句子挖空聽打（請輸入空格內的單字）`;
+      const hasInflection = quizSentenceObj.matchedText && quizSentenceObj.matchedText.toLowerCase() !== quizItem.word.toLowerCase();
+      document.getElementById('quiz-lang-label').textContent = hasInflection
+        ? `${langName} · 句子挖空聽打（輸入句中變化形或原形皆可）`
+        : `${langName} · 句子挖空聽打（請輸入空格內的單字）`;
     } else {
       playBtn.textContent = '🔊 播放單字';
       playWordBtn.classList.add('hidden');
@@ -1679,19 +1834,8 @@
       return;
     }
 
-    const targetNorm = normalizeForCompare(quizItem.word, quizItem.lang);
-    let ansNorm = normalizeForCompare(ansRaw, quizItem.lang);
-    if (quizItem.lang === 'ja') {
-      ansNorm = applyValidJaKanjiEquivalence(ansNorm, targetNorm);
-    }
-
-    // For German nouns stored with article or without article, accept either
-    let isCorrect = ansNorm === targetNorm;
-    if (!isCorrect && quizItem.lang === 'de') {
-      const bareTarget = normalizeForCompare(quizItem.word.replace(/^(der|die|das)\s+/i, ''), 'de');
-      const bareAns = normalizeForCompare(ansRaw.replace(/^(der|die|das)\s+/i, ''), 'de');
-      if (bareAns === bareTarget) isCorrect = true;
-    }
+    const activeCloze = quizMode === 'cloze' ? quizSentenceObj : null;
+    const isCorrect = isQuizAnswerMatch(ansRaw, quizItem, activeCloze);
 
     quizAnsweredCurrent = true;
     quizRoundDone++;
@@ -1701,9 +1845,12 @@
     const fb = document.getElementById('quiz-feedback');
     fb.classList.remove('hidden');
 
-    const transNote = (quizMode === 'cloze' && quizSentenceObj && quizSentenceObj.translation)
-      ? `｜${quizSentenceObj.translation}`
+    const transNote = (activeCloze && activeCloze.translation)
+      ? `｜${activeCloze.translation}`
       : '';
+    const answerDetail = (activeCloze && activeCloze.matchedText && activeCloze.matchedText.toLowerCase() !== quizItem.word.toLowerCase())
+      ? `句中：${activeCloze.matchedText}（原形：${quizItem.word} · ${quizItem.meaning}）`
+      : `${quizItem.word}（${quizItem.meaning}）`;
 
     if (isCorrect) {
       quizRoundCorrect++;
@@ -1714,22 +1861,22 @@
       quizItem.updatedAt = nowTs;
       if (passedDays.length >= 2) {
         quizItem.mastered = true;
-        fb.textContent = `🎓 答對！已跨日答對 2 次，「${quizItem.word}」自動標記為已熟記${transNote}`;
+        fb.textContent = `🎓 答對！已跨日答對 2 次，${answerDetail} 自動標記為已熟記${transNote}`;
         showToast(`🎓 ${quizItem.word} 已自動熟記`);
       } else if (alreadyToday) {
-        fb.textContent = `🎉 答對了！正解：${quizItem.word}（${quizItem.meaning}）· 今日已計 1 次（跨日 ${passedDays.length}/2）${transNote}`;
+        fb.textContent = `🎉 答對了！${answerDetail} · 今日已計 1 次（跨日 ${passedDays.length}/2）${transNote}`;
       } else {
-        fb.textContent = `🎉 答對了！正解：${quizItem.word}（${quizItem.meaning}）· 跨日 ${passedDays.length}/2${transNote}`;
+        fb.textContent = `🎉 答對了！${answerDetail} · 跨日 ${passedDays.length}/2${transNote}`;
       }
       fb.className = 'quiz-feedback ok';
-      if (quizMode === 'cloze' && quizSentenceObj) {
-        document.getElementById('quiz-cloze-box').textContent = quizSentenceObj.text;
+      if (activeCloze) {
+        document.getElementById('quiz-cloze-box').textContent = activeCloze.text;
       }
     } else {
       quizItem.passedDays = [];
       quizItem.lastReviewed = today;
       quizItem.updatedAt = nowTs;
-      fb.textContent = `再試一次！正解：${quizItem.word}（${quizItem.meaning}）${transNote}`;
+      fb.textContent = `再試一次！正解：${answerDetail}${transNote}`;
       fb.className = 'quiz-feedback err';
     }
 

@@ -67,6 +67,42 @@ test('buildClozeDisplay: Japanese grammar stem ようにする -> ようにし�
   assert.ok(!out.includes('ようにし'), `Expected stem to be blanked in: ${out}`);
 });
 
+test('Regression: pure-kanji noun 今度 must NOT match 今日', () => {
+  assert.strictEqual(
+    appLogic.matchClozeInSentence('今日はとても寒いですね。', '今度', 'ja'),
+    null
+  );
+});
+
+test('Regression: ようにする must NOT match standalone ように、', () => {
+  assert.strictEqual(
+    appLogic.matchClozeInSentence('重要なメールを見落とさないように、毎朝チェックしています。', 'ようにする', 'ja'),
+    null
+  );
+});
+
+test('Regression: dual-form grading accepts BOTH surface form and dictionary form', () => {
+  const jaItem = { lang: 'ja', word: 'ようにする' };
+  const jaMatch = appLogic.matchClozeInSentence('毎日三十分歩くようにしています。', 'ようにする', 'ja');
+  assert.ok(jaMatch);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('ようにしています', jaItem, jaMatch), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('ようにする', jaItem, jaMatch), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('用に', jaItem, jaMatch), false);
+
+  const enItem = { lang: 'en', word: 'delay' };
+  const enMatch = appLogic.matchClozeInSentence('Our flight was delayed by an hour.', 'delay', 'en');
+  assert.ok(enMatch);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('delayed', enItem, enMatch), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('delay', enItem, enMatch), true);
+
+  const deItem = { lang: 'de', word: 'anfangen' };
+  const deMatch = appLogic.matchClozeInSentence('Wann fängt der Film im Kino heute Abend an?', 'anfangen', 'de');
+  assert.ok(deMatch);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('anfangen', deItem, deMatch), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('fängt an', deItem, deMatch), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('fängt', deItem, deMatch), true);
+});
+
 test('mergeCloudIntoLocal: updates mastered, applies soft delete, protects pending queue', () => {
   const localState = {
     history: {},
