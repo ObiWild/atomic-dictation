@@ -152,6 +152,27 @@ test('computeMastery: replay penalty rule', () => {
   assert.strictEqual(appLogic.computeMastery(90, 12).score, 70);
 });
 
+test('pickNextQuizItem: prioritizes due-today cross-day 1/2 over fresh over passed-today', () => {
+  const today = '2026-12-28';
+  const due = { id: 'due', word: '届く', passedDays: ['2026-12-27'] };
+  const fresh = { id: 'fresh', word: '共有', passedDays: [] };
+  const doneToday = { id: 'done', word: '延期', passedDays: ['2026-12-28'] };
+  const alwaysZero = () => 0;
+
+  assert.strictEqual(
+    appLogic.pickNextQuizItem([doneToday, fresh, due], today, () => null, alwaysZero).id,
+    'due'
+  );
+  assert.strictEqual(
+    appLogic.pickNextQuizItem([doneToday, fresh], today, () => null, alwaysZero).id,
+    'fresh'
+  );
+  assert.strictEqual(
+    appLogic.pickNextQuizItem([doneToday], today, () => null, alwaysZero).id,
+    'done'
+  );
+});
+
 if (!fs.existsSync(GAS_PATH)) {
   console.log('--- Skipping Code.gs tests (not present in dist repo) ---');
   console.log(`Total passed: ${passed}`);

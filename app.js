@@ -587,6 +587,39 @@
     return localState;
   }
 
+  /**
+   * Smart quiz selector:
+   *   Tier 1: has passedDays from a PREVIOUS day (ready to graduate today!)
+   *   Tier 2: fresh (no passedDays yet)
+   *   Tier 3: already passed today (cannot graduate today)
+   * Inside the chosen tier, prefer items that have a valid cloze sentence (~78%).
+   */
+  function pickNextQuizItem(pool, todayStr, findClozeFn, randFn) {
+    if (!Array.isArray(pool) || !pool.length) return null;
+    const rng = typeof randFn === 'function' ? randFn : Math.random;
+    const dueToday = [];
+    const fresh = [];
+    const passedToday = [];
+    pool.forEach((v) => {
+      const days = Array.isArray(v.passedDays) ? v.passedDays : [];
+      if (days.length > 0 && !days.includes(todayStr)) {
+        dueToday.push(v);
+      } else if (days.length === 0) {
+        fresh.push(v);
+      } else {
+        passedToday.push(v);
+      }
+    });
+    const tierPool = dueToday.length ? dueToday : (fresh.length ? fresh : passedToday);
+    const clozeCandidates = typeof findClozeFn === 'function'
+      ? tierPool.filter((v) => Boolean(findClozeFn(v)))
+      : [];
+    const pickPool = (clozeCandidates.length && clozeCandidates.length < tierPool.length && rng() < 0.78)
+      ? clozeCandidates
+      : (clozeCandidates.length === tierPool.length && clozeCandidates.length ? clozeCandidates : tierPool);
+    return pickPool[Math.floor(rng() * pickPool.length)];
+  }
+
   // Export pure helpers for Node.js verification tests
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
@@ -597,6 +630,7 @@
       buildClozeDisplay,
       matchClozeInSentence,
       isQuizAnswerMatch,
+      pickNextQuizItem,
       mergeCloudIntoLocal,
       computeMastery,
       getDeArticleInfo,
@@ -1666,8 +1700,11 @@
     const src = findSourceSentence(v);
     const isExpanded = expandedContextIds.has(v.id);
     const daysCnt = Array.isArray(v.passedDays) ? v.passedDays.length : 0;
+    const passedToday = Array.isArray(v.passedDays) && v.passedDays.includes(getTodayStr());
     const streakBadge = (!v.mastered && daysCnt > 0)
-      ? `<span class="streak-chip">跨日 ${daysCnt}/2</span>`
+      ? (passedToday
+          ? `<span class="streak-chip">跨日 ${daysCnt}/2 · 明日可畢業</span>`
+          : `<span class="streak-chip due">跨日 ${daysCnt}/2 · 今日可畢業</span>`)
       : '';
     const ctxBtn = src
       ? `<button type="button" class="chip-btn outline v-ctx-btn" data-id="${escapeHtml(v.id)}">${isExpanded ? '收合' : '例句'}</button>`
@@ -1773,9 +1810,7 @@
         : allPool;
     }
 
-    const clozeCandidates = pool.filter((v) => Boolean(findClozeSentence(v)));
-    const pickPool = (clozeCandidates.length && Math.random() < 0.78) ? clozeCandidates : pool;
-    quizItem = pickPool[Math.floor(Math.random() * pickPool.length)];
+    quizItem = pickNextQuizItem(pool, getTodayStr(), findClozeSentence);
     quizUsedIds.add(quizItem.id);
     quizAnsweredCurrent = false;
 

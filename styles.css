@@ -1254,6 +1254,12 @@ button:disabled {
   border: 1px solid var(--emerald-200);
 }
 
+.streak-chip.due {
+  background-color: var(--amber-50);
+  color: var(--amber-700);
+  border-color: #fde68a;
+}
+
 .vocab-ctx-box {
   margin-top: 0.5rem;
   border-radius: 0.5rem;
