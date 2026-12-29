@@ -152,25 +152,34 @@ test('computeMastery: replay penalty rule', () => {
   assert.strictEqual(appLogic.computeMastery(90, 12).score, 70);
 });
 
-test('pickNextQuizItem: prioritizes due-today cross-day 1/2 over fresh over passed-today', () => {
+test('pickNextQuizItem: mixes 0/2 and previous-day 1/2 randomly, defers passed-today', () => {
   const today = '2026-12-28';
-  const due = { id: 'due', word: '届く', passedDays: ['2026-12-27'] };
+  const prevDay = { id: 'prev', word: '届く', passedDays: ['2026-12-27'] };
   const fresh = { id: 'fresh', word: '共有', passedDays: [] };
   const doneToday = { id: 'done', word: '延期', passedDays: ['2026-12-28'] };
-  const alwaysZero = () => 0;
 
+  // With rand = 0 -> index 0 (fresh); with rand = 0.9 -> index 1 (prevDay)
+  // Both 0/2 and previous-day 1/2 are eligible equally; doneToday is excluded until alone.
   assert.strictEqual(
-    appLogic.pickNextQuizItem([doneToday, fresh, due], today, () => null, alwaysZero).id,
-    'due'
-  );
-  assert.strictEqual(
-    appLogic.pickNextQuizItem([doneToday, fresh], today, () => null, alwaysZero).id,
+    appLogic.pickNextQuizItem([doneToday, fresh, prevDay], today, () => null, () => 0).id,
     'fresh'
   );
   assert.strictEqual(
-    appLogic.pickNextQuizItem([doneToday], today, () => null, alwaysZero).id,
+    appLogic.pickNextQuizItem([doneToday, fresh, prevDay], today, () => null, () => 0.9).id,
+    'prev'
+  );
+  assert.strictEqual(
+    appLogic.pickNextQuizItem([doneToday], today, () => null, () => 0).id,
     'done'
   );
+});
+
+test('getCalendarTierStyle: 6 distinct discrete color bands with white text at 100%', () => {
+  const bands = [45, 65, 75, 85, 95, 100].map((v) => appLogic.getCalendarTierStyle(v));
+  const uniqueBgs = new Set(bands.map((b) => b.bg));
+  assert.strictEqual(uniqueBgs.size, 6, 'All 6 score bands must have distinct colors');
+  assert.strictEqual(appLogic.getCalendarTierStyle(100).text, '#FFFFFF');
+  assert.strictEqual(appLogic.getCalendarTierStyle(85).text, '#18181B');
 });
 
 if (!fs.existsSync(GAS_PATH)) {

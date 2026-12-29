@@ -589,28 +589,24 @@
 
   /**
    * Smart quiz selector:
-   *   Tier 1: has passedDays from a PREVIOUS day (ready to graduate today!)
-   *   Tier 2: fresh (no passedDays yet)
-   *   Tier 3: already passed today (cannot graduate today)
-   * Inside the chosen tier, prefer items that have a valid cloze sentence (~78%).
+   *   Pool 1 (eligible): ALL words not yet passed today (mixes 0/2 and previous-day 1/2 randomly)
+   *   Pool 2 (fallback): words already passed today (cannot graduate today)
+   * Inside the chosen pool, prefer items that have a valid cloze sentence (~78%).
    */
   function pickNextQuizItem(pool, todayStr, findClozeFn, randFn) {
     if (!Array.isArray(pool) || !pool.length) return null;
     const rng = typeof randFn === 'function' ? randFn : Math.random;
-    const dueToday = [];
-    const fresh = [];
+    const eligible = [];
     const passedToday = [];
     pool.forEach((v) => {
       const days = Array.isArray(v.passedDays) ? v.passedDays : [];
-      if (days.length > 0 && !days.includes(todayStr)) {
-        dueToday.push(v);
-      } else if (days.length === 0) {
-        fresh.push(v);
-      } else {
+      if (days.includes(todayStr)) {
         passedToday.push(v);
+      } else {
+        eligible.push(v);
       }
     });
-    const tierPool = dueToday.length ? dueToday : (fresh.length ? fresh : passedToday);
+    const tierPool = eligible.length ? eligible : passedToday;
     const clozeCandidates = typeof findClozeFn === 'function'
       ? tierPool.filter((v) => Boolean(findClozeFn(v)))
       : [];
@@ -618,6 +614,19 @@
       ? clozeCandidates
       : (clozeCandidates.length === tierPool.length && clozeCandidates.length ? clozeCandidates : tierPool);
     return pickPool[Math.floor(rng() * pickPool.length)];
+  }
+
+  /**
+   * Discrete 6-tier calendar heatmap palette (Option A) so 60s/70s/80s/90s stand out clearly.
+   */
+  function getCalendarTierStyle(acc) {
+    const v = Number(acc) || 0;
+    if (v >= 100) return { bg: '#3B82F6', text: '#FFFFFF', tier: 'perfect' };
+    if (v >= 90) return { bg: '#60A5FA', text: '#18181B', tier: '90s' };
+    if (v >= 80) return { bg: '#6EE7B7', text: '#18181B', tier: '80s' };
+    if (v >= 70) return { bg: '#FDE047', text: '#18181B', tier: '70s' };
+    if (v >= 60) return { bg: '#FDBA74', text: '#18181B', tier: '60s' };
+    return { bg: '#FCA5A5', text: '#18181B', tier: 'low' };
   }
 
   // Export pure helpers for Node.js verification tests
@@ -631,6 +640,7 @@
       matchClozeInSentence,
       isQuizAnswerMatch,
       pickNextQuizItem,
+      getCalendarTierStyle,
       mergeCloudIntoLocal,
       computeMastery,
       getDeArticleInfo,
@@ -1636,7 +1646,9 @@
       cell.type = 'button';
       const isToday = dateKey === todayStr;
       if (summary) {
-        cell.style.background = getGradientStyle(summary.avg);
+        const tierStyle = getCalendarTierStyle(summary.avg);
+        cell.style.background = tierStyle.bg;
+        cell.style.color = tierStyle.text;
         cell.className = `cal-cell has-data${isToday ? ' today-ring' : ''}`;
         cell.innerHTML = `<span class="cal-cell-day">${d}</span><span class="cal-cell-sub">${summary.avg === 100 ? '🎉100%' : summary.avg + '%'}</span>`;
         cell.addEventListener('click', () => showDayDetail(dateKey));
@@ -1700,11 +1712,8 @@
     const src = findSourceSentence(v);
     const isExpanded = expandedContextIds.has(v.id);
     const daysCnt = Array.isArray(v.passedDays) ? v.passedDays.length : 0;
-    const passedToday = Array.isArray(v.passedDays) && v.passedDays.includes(getTodayStr());
     const streakBadge = (!v.mastered && daysCnt > 0)
-      ? (passedToday
-          ? `<span class="streak-chip">跨日 ${daysCnt}/2 · 明日可畢業</span>`
-          : `<span class="streak-chip due">跨日 ${daysCnt}/2 · 今日可畢業</span>`)
+      ? `<span class="streak-chip">跨日 ${daysCnt}/2</span>`
       : '';
     const ctxBtn = src
       ? `<button type="button" class="chip-btn outline v-ctx-btn" data-id="${escapeHtml(v.id)}">${isExpanded ? '收合' : '例句'}</button>`

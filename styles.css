@@ -1016,20 +1016,29 @@ button:disabled {
   color: var(--zinc-300);
 }
 
-.legend-row {
+.legend-tiers {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
   padding-top: 0.5rem;
   font-size: 0.6875rem;
   color: var(--zinc-500);
 }
 
-.legend-bar {
-  flex: 1;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #FCA5A5 0%, #FCD34D 45%, #6EE7B7 72%, #60A5FA 100%);
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.2rem;
+  flex-shrink: 0;
 }
 
 .day-detail-card {
@@ -1252,12 +1261,6 @@ button:disabled {
   background-color: var(--emerald-50);
   color: var(--emerald-700);
   border: 1px solid var(--emerald-200);
-}
-
-.streak-chip.due {
-  background-color: var(--amber-50);
-  color: var(--amber-700);
-  border-color: #fde68a;
 }
 
 .vocab-ctx-box {
