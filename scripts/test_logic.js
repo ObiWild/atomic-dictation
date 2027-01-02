@@ -103,13 +103,29 @@ test('Regression: dual-form grading accepts BOTH surface form and dictionary for
   assert.strictEqual(appLogic.isQuizAnswerMatch('fängt', deItem, deMatch), true);
 });
 
-test('mergeCloudIntoLocal: updates mastered, applies soft delete, protects pending queue', () => {
+test('Explicit form & separable multi-part cloze matching and grading', () => {
+  const deSent = 'Der Film fängt um acht Uhr an.';
+  const deMatch = appLogic.matchClozeInSentence(deSent, 'anfangen', 'de', 'fängt ... an');
+  assert.ok(deMatch);
+  assert.strictEqual(deMatch.cloze, 'Der Film ______ um acht Uhr ______.');
+  assert.strictEqual(appLogic.isQuizAnswerMatch('anfangen', { lang: 'de', word: 'anfangen' }, deMatch), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('fängt an', { lang: 'de', word: 'anfangen' }, deMatch), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('fängt ... an', { lang: 'de', word: 'anfangen' }, deMatch), true);
+
+  const enPh = appLogic.matchClozeInSentence('Can you pick me up at six?', 'pick up', 'en', 'pick ... up');
+  assert.ok(enPh);
+  assert.strictEqual(enPh.cloze, 'Can you ______ me ______ at six?');
+  assert.strictEqual(appLogic.isQuizAnswerMatch('pick up', { lang: 'en', word: 'pick up' }, enPh), true);
+  assert.strictEqual(appLogic.isQuizAnswerMatch('pick ... up', { lang: 'en', word: 'pick up' }, enPh), true);
+});
+
+test('mergeCloudIntoLocal: updates mastered, applies soft delete, preserves form, protects pending queue', () => {
   const localState = {
     history: {},
     vocab: [
-      { id: '1', lang: 'en', word: 'postpone', pos: 'v.', meaning: '延後', mastered: false, deleted: false, passedDays: ['2026-12-20'], lastReviewed: '2026-12-20', sourceSentence: 'We decided to postpone.', updatedAt: 100 },
-      { id: '2', lang: 'de', word: 'Wecker', pos: 'm.', meaning: '鬧鐘', mastered: false, deleted: false, passedDays: [], lastReviewed: '', sourceSentence: '', updatedAt: 100 },
-      { id: '3', lang: 'ja', word: '延期', pos: 'えんき', meaning: '延期', mastered: true, deleted: false, passedDays: ['2026-12-21', '2026-12-22'], lastReviewed: '2026-12-22', sourceSentence: '', updatedAt: 300 }
+      { id: '1', lang: 'en', word: 'postpone', form: 'postponed', pos: 'v.', meaning: '延後', mastered: false, deleted: false, passedDays: ['2026-12-20'], lastReviewed: '2026-12-20', sourceSentence: 'We decided to postpone.', updatedAt: 100 },
+      { id: '2', lang: 'de', word: 'Wecker', form: 'Wecker', pos: 'm.', meaning: '鬧鐘', mastered: false, deleted: false, passedDays: [], lastReviewed: '', sourceSentence: '', updatedAt: 100 },
+      { id: '3', lang: 'ja', word: '延期', form: '延期', pos: 'えんき', meaning: '延期', mastered: true, deleted: false, passedDays: ['2026-12-21', '2026-12-22'], lastReviewed: '2026-12-22', sourceSentence: '', updatedAt: 300 }
     ],
     syncQueue: {
       history: [],
@@ -122,8 +138,9 @@ test('mergeCloudIntoLocal: updates mastered, applies soft delete, protects pendi
   appLogic.mergeCloudIntoLocal(localState, {
     history: { '2026-12-25': [{ lang: 'en', level: 'B2', accuracy: 90, replays: 1, text: 'Test.', time: '09:00' }] },
     vocab: [
-      { lang: 'en', word: 'postpone', pos: 'v.', meaning: '延後', mastered: true, deleted: false, passedDays: ['2026-12-20', '2026-12-24'], lastReviewed: '2026-12-24', updatedAt: 200 },
+      { lang: 'en', word: 'postpone', form: '', pos: 'v.', meaning: '延後', mastered: true, deleted: false, passedDays: ['2026-12-20', '2026-12-24'], lastReviewed: '2026-12-24', updatedAt: 200 },
       { lang: 'de', word: 'Wecker', pos: 'm.', meaning: '鬧鐘', mastered: false, deleted: true, passedDays: [], lastReviewed: '', updatedAt: 200 },
+      { lang: 'de', word: 'anfangen', form: 'fängt ... an', pos: 'v.', meaning: '開始', mastered: false, deleted: false, passedDays: [], lastReviewed: '', updatedAt: 200 },
       { lang: 'ja', word: '延期', pos: 'えんき', meaning: '延期', mastered: false, deleted: false, passedDays: [], lastReviewed: '', updatedAt: 250 }
     ]
   });
@@ -131,8 +148,11 @@ test('mergeCloudIntoLocal: updates mastered, applies soft delete, protects pendi
   const postpone = localState.vocab.find((v) => v.word === 'postpone');
   const wecker = localState.vocab.find((v) => v.word === 'Wecker');
   const enki = localState.vocab.find((v) => v.word === '延期');
+  const anf = localState.vocab.find((v) => v.word === 'anfangen');
 
   assert.strictEqual(postpone.mastered, true, 'mastered should update false -> true');
+  assert.strictEqual(postpone.form, 'postponed', 'empty remote form must not wipe local form');
+  assert.strictEqual(anf.form, 'fängt ... an', 'new cloud vocab form should be imported');
   assert.deepStrictEqual(postpone.passedDays, ['2026-12-20', '2026-12-24']);
   assert.strictEqual(wecker.deleted, true, 'soft delete should apply');
   assert.strictEqual(enki.mastered, true, 'pending local edit must be protected');
@@ -378,9 +398,9 @@ test('Code.gs ping, duplicate vocab safety, selective writes, soft delete & pass
         },
         vocab: [
           { lang: 'en', word: 'postpone', pos: 'v.', meaning: '延後', mastered: false, deleted: false, passedDays: [], lastReviewed: '', updatedAt: 0, sourceSentence: '' },
-          { lang: 'de', word: 'Wecker', pos: 'm.', meaning: '鬧鐘', mastered: false, deleted: true, passedDays: ['2026-12-26'], lastReviewed: '2026-12-26', updatedAt: 500, sourceSentence: 'Den Wecker stellen.' },
-          { lang: 'ja', word: '傘', pos: 'かさ', meaning: '雨傘', mastered: false, deleted: false, passedDays: ['2026-12-26'], lastReviewed: '2026-12-26', updatedAt: 501, sourceSentence: '傘を持って出かけたほうがいいですよ。' },
-          { lang: 'ja', word: '傘', pos: 'かさ', meaning: '雨傘', mastered: false, deleted: false, passedDays: ['2026-12-26'], lastReviewed: '2026-12-26', updatedAt: 501, sourceSentence: '傘を持って出かけたほうがいいですよ。' }
+          { lang: 'de', word: 'Wecker', form: 'Wecker', pos: 'm.', meaning: '鬧鐘', mastered: false, deleted: true, passedDays: ['2026-12-26'], lastReviewed: '2026-12-26', updatedAt: 500, sourceSentence: 'Den Wecker stellen.' },
+          { lang: 'ja', word: '傘', form: '傘', pos: 'かさ', meaning: '雨傘', mastered: false, deleted: false, passedDays: ['2026-12-26'], lastReviewed: '2026-12-26', updatedAt: 501, sourceSentence: '傘を持って出かけたほうがいいですよ。' },
+          { lang: 'ja', word: '傘', form: '傘', pos: 'かさ', meaning: '雨傘', mastered: false, deleted: false, passedDays: ['2026-12-26'], lastReviewed: '2026-12-26', updatedAt: 501, sourceSentence: '傘を持って出かけたほうがいいですよ。' }
         ]
       })
     }
@@ -391,46 +411,21 @@ test('Code.gs ping, duplicate vocab safety, selective writes, soft delete & pass
   assert.strictEqual(postRes.addedVocab, 1, 'duplicate new vocab should only be inserted once');
   assert.strictEqual(postRes.updatedVocab, 1, 'unchanged row postpone should NOT be rewritten');
 
-  // Verify doGet returns soft-deleted flag, passedDays & sourceSentence
+  // Verify doGet returns soft-deleted flag, passedDays, form & sourceSentence
   const getRes = JSON.parse(sandbox.doGet({ parameter: { token: 'secret-123' } })._txt);
   const wecker = getRes.vocab.find((x) => x.word === 'Wecker');
   const kasa = getRes.vocab.find((x) => x.word === '傘');
   assert.strictEqual(wecker.deleted, true);
+  assert.strictEqual(wecker.form, 'Wecker');
   assert.strictEqual(wecker.sourceSentence, 'Den Wecker stellen.');
   assert.deepStrictEqual(kasa.passedDays, ['2026-12-26']);
+  assert.strictEqual(kasa.form, '傘');
 });
 
-test('Code.gs sendDailyReminder skips when all 3 languages done, sends Discord webhook when missing', () => {
-  const hMissing = createMockSheet([
-    { row: 7, vals: ['日期', '時間', '語言', '難度', '正確率 (%)', '重聽次數', '題目原文', '備註'] },
-    { row: 8, vals: ['2026-12-26', '09:00', '英文', 'B2', '90', '1', 'Test EN', ''] },
-    { row: 9, vals: ['2026-12-26', '09:05', '日文', 'B1 (N3)', '85', '2', 'Test JA', ''] }
-  ]);
-  const v = createMockSheet([{ row: 5, vals: ['加入日期', '語言', '單字/片語', '詞性/讀音', '中文解釋', '熟記狀態'] }]);
-  const mockWebhook = 'https://discord.com/api/webhooks/000/mock';
-  const { sandbox: s1, fetchCalls: f1 } = loadGasVm({
-    DISCORD_WEBHOOK_URL: mockWebhook,
-    APP_URL: 'https://example.pages.dev/'
-  }, hMissing, v);
-  s1.sendDailyReminder();
-  assert.strictEqual(f1.length, 1);
-  assert.strictEqual(f1[0].url, mockWebhook);
-  const body = JSON.parse(f1[0].opts.payload);
-  assert.ok(body.content.includes('德文'));
-  assert.ok(!body.content.includes('英文'));
-  assert.ok(body.content.includes('https://example.pages.dev/'));
-
-  const hAllDone = createMockSheet([
-    { row: 7, vals: ['日期', '時間', '語言', '難度', '正確率 (%)', '重聽次數', '題目原文', '備註'] },
-    { row: 8, vals: ['2026-12-26', '09:00', '英文', 'B2', '90', '1', 'Test EN', ''] },
-    { row: 9, vals: ['2026-12-26', '09:05', '日文', 'B1 (N3)', '85', '2', 'Test JA', ''] },
-    { row: 10, vals: ['2026-12-26', '09:10', '德文', 'A1', '80', '2', 'Test DE', ''] }
-  ]);
-  const { sandbox: s2, fetchCalls: f2 } = loadGasVm({
-    DISCORD_WEBHOOK_URL: mockWebhook
-  }, hAllDone, v);
-  s2.sendDailyReminder();
-  assert.strictEqual(f2.length, 0, 'Should not send notification when all 3 languages completed');
+test('Code.gs V6 removes daily reminder functions cleanly', () => {
+  const code = fs.readFileSync(GAS_PATH, 'utf8');
+  assert.strictEqual(code.includes('sendDailyReminder'), false, 'sendDailyReminder must be removed in V6');
+  assert.strictEqual(code.includes('testDailyReminder'), false, 'testDailyReminder must be removed in V6');
 });
 
 test('Code.gs sendWeeklyReport summarizes 7-day metrics and mastery insights', () => {

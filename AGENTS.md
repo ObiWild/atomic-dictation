@@ -1,4 +1,4 @@
-# 原子聽打助手 V5 — 雲端自動維護手冊（`AGENTS.md`）
+# 原子聽打助手 V6 — 雲端自動維護手冊（`AGENTS.md`）
 
 本文件給 Antigravity Remote Agent（雲端代理）閱讀。每週執行「題庫汰舊換新＋音檔生成／清理＋週日成果驗收報告」時，請嚴格遵守以下規範。
 
@@ -26,7 +26,9 @@
    - `level`：精準對應 `en/de`（`A1`..`C2`）或 `ja`（`A1 (N5)`..`C2 (N1+)`）。
    - `text`：自然道地的日常／職場口語句子。
    - `translation`：流暢的繁體中文翻譯。
-   - `vocab`：1–2 個重點單字／片語 `{ "word", "pos", "meaning" }`。**德文名詞**請填寫 `pos`（`m.` / `f.` / `n.`），`sync_audio.py` 會自動連同 `der / die / das` 一起發音。
+   - `vocab`：1–2 個重點單字／片語 `{ "word", "form", "pos", "meaning" }`。
+     - **`form`（必填）**：標出該字在 `text` 裡實際出現的表面寫法（含大小寫）。單段直接寫如 `"delayed"`；**德文分離動詞或英文分離片語**用 `" ... "` 分隔各段（如 `"fängt ... an"`、`"pick ... up"`），每段必須依序一字不差存在於 `text` 中（`verify_repo.py` 會嚴格檢查）。
+     - **德文名詞**請填寫 `pos`（`m.` / `f.` / `n.`），`sync_audio.py` 會自動連同 `der / die / das` 一起發音。
    - `grammarNote`（必填，依語言客製）：
      - 日文：主打文法句型重點（例：`「〜ので」表示客觀原因`）。
      - 英文：主打詞組搭配與聽音陷阱（例：`send out 連讀常被聽成單音節`）。
@@ -43,7 +45,7 @@ python3 scripts/verify_repo.py
 ```
 
 - `scripts/sync_audio.py` 會自動用神經網路原生語音（`en-US-JennyNeural` / `ja-JP-NanamiNeural` / `de-DE-KatjaNeural`）補齊新題缺漏 MP3、更新 `audio/manifest.json`、並刪除過期孤兒 MP3。
-- **`scripts/verify_repo.py` 必須 exit 0（0 個資洩漏、0 外部 CDN、0 缺漏 MP3、全部單元測試 PASS）** 後才能 commit 與 push 到 `main`。
+- **`scripts/verify_repo.py` 必須 exit 0（0 個資洩漏、0 外部 CDN、0 缺漏 MP3、`form` 一致性 PASS、全部單元測試 PASS）** 後才能 commit 與 push 到 `main`。
 - Push 完成後，GitHub Pages 會於約 1 分鐘內自動上線。
 
 ## 4. 週日晨間驗收報告格式（直接回覆在對話中，勿寫入倉庫）

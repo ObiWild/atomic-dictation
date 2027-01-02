@@ -8,7 +8,8 @@
         {
           "word": "postpone",
           "pos": "v.",
-          "meaning": "延後、推遲"
+          "meaning": "延後、推遲",
+          "form": "postpone"
         }
       ],
       "grammarNote": "「postpone + N」＝延後；「until + 現在式」表「直到……為止」。"
@@ -21,7 +22,8 @@
         {
           "word": "warm",
           "pos": "adj.",
-          "meaning": "溫熱的"
+          "meaning": "溫熱的",
+          "form": "warm"
         }
       ]
     },
@@ -33,7 +35,8 @@
         {
           "word": "window",
           "pos": "n.",
-          "meaning": "窗戶"
+          "meaning": "窗戶",
+          "form": "window"
         }
       ]
     },
@@ -45,7 +48,8 @@
         {
           "word": "carry",
           "pos": "v.",
-          "meaning": "提、搬運"
+          "meaning": "提、搬運",
+          "form": "carry"
         }
       ]
     },
@@ -57,7 +61,8 @@
         {
           "word": "umbrella",
           "pos": "n.",
-          "meaning": "雨傘"
+          "meaning": "雨傘",
+          "form": "umbrella"
         }
       ]
     },
@@ -69,7 +74,8 @@
         {
           "word": "recommend",
           "pos": "v.",
-          "meaning": "推薦"
+          "meaning": "推薦",
+          "form": "recommend"
         }
       ]
     },
@@ -81,7 +87,8 @@
         {
           "word": "delivery",
           "pos": "n.",
-          "meaning": "配送、外送"
+          "meaning": "配送、外送",
+          "form": "delivery"
         }
       ]
     },
@@ -93,7 +100,8 @@
         {
           "word": "tenuous",
           "pos": "adj.",
-          "meaning": "薄弱的、站不住腳的"
+          "meaning": "薄弱的、站不住腳的",
+          "form": "tenuous"
         }
       ]
     },
@@ -105,7 +113,8 @@
         {
           "word": "overhaul",
           "pos": "n.",
-          "meaning": "全面改革"
+          "meaning": "全面改革",
+          "form": "overhaul"
         }
       ],
       "grammarNote": "「aim to + V」＝旨在；「overhaul」作名詞表全面改革。"
@@ -118,7 +127,8 @@
         {
           "word": "disingenuous",
           "pos": "adj.",
-          "meaning": "不誠懇的、虛偽的"
+          "meaning": "不誠懇的、虛偽的",
+          "form": "disingenuous"
         }
       ]
     },
@@ -130,7 +140,8 @@
         {
           "word": "erode",
           "pos": "v.",
-          "meaning": "侵蝕、削弱"
+          "meaning": "侵蝕、削弱",
+          "form": "erode"
         }
       ]
     },
@@ -142,12 +153,14 @@
         {
           "word": "forward",
           "pos": "v.",
-          "meaning": "轉寄"
+          "meaning": "轉寄",
+          "form": "forward"
         },
         {
           "word": "summary",
           "pos": "n.",
-          "meaning": "摘要"
+          "meaning": "摘要",
+          "form": "summary"
         }
       ]
     },
@@ -159,12 +172,14 @@
         {
           "word": "revised",
           "pos": "adj.",
-          "meaning": "修訂後的"
+          "meaning": "修訂後的",
+          "form": "revised"
         },
         {
           "word": "deadline",
           "pos": "n.",
-          "meaning": "截止日期"
+          "meaning": "截止日期",
+          "form": "deadline"
         }
       ]
     },
@@ -176,12 +191,14 @@
         {
           "word": "confirm",
           "pos": "v.",
-          "meaning": "確認"
+          "meaning": "確認",
+          "form": "confirm"
         },
         {
           "word": "reservation",
           "pos": "n.",
-          "meaning": "預約、訂位"
+          "meaning": "預約、訂位",
+          "form": "reservation"
         }
       ]
     },
@@ -193,7 +210,8 @@
         {
           "word": "double-check",
           "pos": "v.",
-          "meaning": "再次確認"
+          "meaning": "再次確認",
+          "form": "double-check"
         }
       ]
     },
@@ -205,7 +223,8 @@
         {
           "word": "meeting notes",
           "pos": "phr.",
-          "meaning": "會議紀錄"
+          "meaning": "會議紀錄",
+          "form": "meeting notes"
         }
       ]
     },
@@ -217,12 +236,14 @@
         {
           "word": "back up",
           "pos": "phr.",
-          "meaning": "備份"
+          "meaning": "備份",
+          "form": "back up"
         },
         {
           "word": "update",
           "pos": "v.",
-          "meaning": "更新"
+          "meaning": "更新",
+          "form": "updating"
         }
       ]
     },
@@ -234,12 +255,14 @@
         {
           "word": "nuanced",
           "pos": "adj.",
-          "meaning": "細微差別的"
+          "meaning": "細微差別的",
+          "form": "nuanced"
         },
         {
           "word": "fragility",
           "pos": "n.",
-          "meaning": "脆弱性"
+          "meaning": "脆弱性",
+          "form": "fragility"
         }
       ]
     },
@@ -251,12 +274,14 @@
         {
           "word": "nearest",
           "pos": "adj.",
-          "meaning": "最近的"
+          "meaning": "最近的",
+          "form": "nearest"
         },
         {
           "word": "station",
           "pos": "n.",
-          "meaning": "車站"
+          "meaning": "車站",
+          "form": "station"
         }
       ]
     },
@@ -268,12 +293,14 @@
         {
           "word": "pick up",
           "pos": "phr.",
-          "meaning": "順道買、接"
+          "meaning": "順道買、接",
+          "form": "pick up"
         },
         {
           "word": "groceries",
           "pos": "n.",
-          "meaning": "日用品、雜貨"
+          "meaning": "日用品、雜貨",
+          "form": "groceries"
         }
       ]
     },
@@ -285,12 +312,14 @@
         {
           "word": "revise",
           "pos": "v.",
-          "meaning": "修改、修訂"
+          "meaning": "修改、修訂",
+          "form": "revise"
         },
         {
           "word": "feedback",
           "pos": "n.",
-          "meaning": "回饋意見"
+          "meaning": "回饋意見",
+          "form": "feedback"
         }
       ]
     },
@@ -302,12 +331,14 @@
         {
           "word": "glass",
           "pos": "n.",
-          "meaning": "玻璃杯"
+          "meaning": "玻璃杯",
+          "form": "glass"
         },
         {
           "word": "please",
           "pos": "adv.",
-          "meaning": "請"
+          "meaning": "請",
+          "form": "please"
         }
       ]
     },
@@ -319,12 +350,14 @@
         {
           "word": "usually",
           "pos": "adv.",
-          "meaning": "通常"
+          "meaning": "通常",
+          "form": "usually"
         },
         {
           "word": "subway",
           "pos": "n.",
-          "meaning": "地鐵"
+          "meaning": "地鐵",
+          "form": "subway"
         }
       ]
     },
@@ -336,12 +369,14 @@
         {
           "word": "fresh",
           "pos": "adj.",
-          "meaning": "新鮮的"
+          "meaning": "新鮮的",
+          "form": "fresh"
         },
         {
           "word": "market",
           "pos": "n.",
-          "meaning": "市場"
+          "meaning": "市場",
+          "form": "market"
         }
       ],
       "grammarNote": "at the market 常連讀成 /æt ðə ˈmɑːrkɪt/，注意介系詞 at 弱讀。"
@@ -354,12 +389,14 @@
         {
           "word": "lock",
           "pos": "v.",
-          "meaning": "鎖上"
+          "meaning": "鎖上",
+          "form": "lock"
         },
         {
           "word": "front door",
           "pos": "phr.",
-          "meaning": "前門"
+          "meaning": "前門",
+          "form": "front door"
         }
       ],
       "grammarNote": "Don't forget to V 連讀時 forget 的 t 常省略；before you leave 連貫輕讀。"
@@ -372,12 +409,14 @@
         {
           "word": "drop by",
           "pos": "phr. v.",
-          "meaning": "順道拜訪、過來一下"
+          "meaning": "順道拜訪、過來一下",
+          "form": "drop by"
         },
         {
           "word": "desk",
           "pos": "n.",
-          "meaning": "辦公桌"
+          "meaning": "辦公桌",
+          "form": "desk"
         }
       ],
       "grammarNote": "drop by 雙唇音連讀，p 音不爆破直接接 b；before the 常輕讀帶過。"
@@ -390,12 +429,14 @@
         {
           "word": "wrap up",
           "pos": "phr. v.",
-          "meaning": "收尾、結束"
+          "meaning": "收尾、結束",
+          "form": "wrap up"
         },
         {
           "word": "head home",
           "pos": "phr.",
-          "meaning": "回家"
+          "meaning": "回家",
+          "form": "head home"
         }
       ],
       "grammarNote": "wrap up 連讀成 /ræpʌp/；so 表目的「以便……」，語流中常輕讀。"
@@ -408,12 +449,14 @@
         {
           "word": "drop off",
           "pos": "phr. v.",
-          "meaning": "順路送去、放下"
+          "meaning": "順路送去、放下",
+          "form": "drop off"
         },
         {
           "word": "package",
           "pos": "n.",
-          "meaning": "包裹"
+          "meaning": "包裹",
+          "form": "package"
         }
       ],
       "grammarNote": "drop off 連讀成 /drɑːpɔːf/；need to 常弱讀成 /niːtə/。"
@@ -426,12 +469,14 @@
         {
           "word": "crowded",
           "pos": "adj.",
-          "meaning": "擁擠的"
+          "meaning": "擁擠的",
+          "form": "crowded"
         },
         {
           "word": "entire",
           "pos": "adj.",
-          "meaning": "整個的"
+          "meaning": "整個的",
+          "form": "entire"
         }
       ],
       "grammarNote": "had to 常連讀成 /hætə/；the entire 因母音相接，the 讀作 /ði/。"
@@ -444,12 +489,14 @@
         {
           "word": "follow up",
           "pos": "phr. v.",
-          "meaning": "跟進、追蹤"
+          "meaning": "跟進、追蹤",
+          "form": "follow up"
         },
         {
           "word": "supplier",
           "pos": "n.",
-          "meaning": "供應商"
+          "meaning": "供應商",
+          "form": "supplier"
         }
       ],
       "grammarNote": "follow up with sb. 搭配「before + V-ing」；follow up 連讀易被聽成單一字詞。"
@@ -462,12 +509,14 @@
         {
           "word": "iron out",
           "pos": "phr. v.",
-          "meaning": "解決、消除（小問題）"
+          "meaning": "解決、消除（小問題）",
+          "form": "iron out"
         },
         {
           "word": "agreement",
           "pos": "n.",
-          "meaning": "協議"
+          "meaning": "協議",
+          "form": "agreement"
         }
       ],
       "grammarNote": "iron out（/ˈaɪərn aʊt/）連讀流暢；搭配「before + V-ing（signing）」。"
@@ -480,12 +529,14 @@
         {
           "word": "keep me posted",
           "pos": "phr.",
-          "meaning": "隨時告知我最新進度"
+          "meaning": "隨時告知我最新進度",
+          "form": "keep me posted"
         },
         {
           "word": "schedule",
           "pos": "n.",
-          "meaning": "時程表"
+          "meaning": "時程表",
+          "form": "schedule"
         }
       ],
       "grammarNote": "keep me posted 為高頻職場片語；if anything 常連讀成 /ɪfˈenɪθɪŋ/。"
@@ -498,12 +549,14 @@
         {
           "word": "roll out",
           "pos": "phr. v.",
-          "meaning": "推出、上線"
+          "meaning": "推出、上線",
+          "form": "roll out"
         },
         {
           "word": "gradually",
           "pos": "adv.",
-          "meaning": "逐步地"
+          "meaning": "逐步地",
+          "form": "gradually"
         }
       ],
       "grammarNote": "roll out 連讀成 /roʊlaʊt/；gradually 語速快時中間母音容易弱化。"
@@ -516,12 +569,14 @@
         {
           "word": "shortfall",
           "pos": "n.",
-          "meaning": "短缺、不足額"
+          "meaning": "短缺、不足額",
+          "form": "shortfall"
         },
         {
           "word": "stem from",
           "pos": "phr. v.",
-          "meaning": "源於、來自"
+          "meaning": "源於、來自",
+          "form": "stemmed from"
         }
       ],
       "grammarNote": "stem from 搭配過去式 stemmed from，d 與 f 連讀時 d 音極輕易漏聽。"
@@ -534,12 +589,14 @@
         {
           "word": "hinge on",
           "pos": "phr. v.",
-          "meaning": "取決於"
+          "meaning": "取決於",
+          "form": "hinge on"
         },
         {
           "word": "restore",
           "pos": "v.",
-          "meaning": "恢復、重建"
+          "meaning": "恢復、重建",
+          "form": "restoring"
         }
       ],
       "grammarNote": "hinge on + V-ing（取決於……）常連讀成 /hɪndʒɑːn/，注意後接動名詞 restoring。"
@@ -552,12 +609,14 @@
         {
           "word": "scrutinize",
           "pos": "v.",
-          "meaning": "仔細審查"
+          "meaning": "仔細審查",
+          "form": "scrutinized"
         },
         {
           "word": "compliance",
           "pos": "n.",
-          "meaning": "合規、遵循法規"
+          "meaning": "合規、遵循法規",
+          "form": "compliance"
         }
       ],
       "grammarNote": "scrutinized 結尾 -ed 接 the 時幾乎不爆破；for any signs of 連讀節奏緊湊。"
@@ -570,12 +629,14 @@
         {
           "word": "reconcile",
           "pos": "v.",
-          "meaning": "調和、兼顧"
+          "meaning": "調和、兼顧",
+          "form": "reconcile"
         },
         {
           "word": "strict",
           "pos": "adj.",
-          "meaning": "嚴格的"
+          "meaning": "嚴格的",
+          "form": "strict"
         }
       ],
       "grammarNote": "reconcile A with B（兼顧 A 與 B）；struggled to 中 d 與 t 合併發音。"
@@ -588,12 +649,14 @@
         {
           "word": "proactive",
           "pos": "adj.",
-          "meaning": "主動的、超前部署的"
+          "meaning": "主動的、超前部署的",
+          "form": "Proactive"
         },
         {
           "word": "mitigate",
           "pos": "v.",
-          "meaning": "減緩、降低"
+          "meaning": "減緩、降低",
+          "form": "mitigate"
         }
       ],
       "grammarNote": "mitigate the risk of（降低……風險）為高頻搭配；risk of 連讀成 /rɪskəv/。"
@@ -606,12 +669,14 @@
         {
           "word": "framework",
           "pos": "n.",
-          "meaning": "架構、框架"
+          "meaning": "架構、框架",
+          "form": "framework"
         },
         {
           "word": "bridge the gap",
           "pos": "phr.",
-          "meaning": "弭平落差"
+          "meaning": "弭平落差",
+          "form": "bridge the gap"
         }
       ],
       "grammarNote": "bridge the gap between A and B 為固定搭配；aims to 連讀近似 /eɪmstə/。"
@@ -624,12 +689,14 @@
         {
           "word": "account for",
           "pos": "phr. v.",
-          "meaning": "佔（比例）、解釋"
+          "meaning": "佔（比例）、解釋",
+          "form": "account for"
         },
         {
           "word": "substantial",
           "pos": "adj.",
-          "meaning": "可觀的、大幅的"
+          "meaning": "可觀的、大幅的",
+          "form": "substantial"
         }
       ],
       "grammarNote": "account for（佔……比例）中 t 常失爆；share of 連讀順滑，注意 a 弱讀。"
@@ -644,7 +711,8 @@
         {
           "word": "傘",
           "pos": "かさ",
-          "meaning": "雨傘"
+          "meaning": "雨傘",
+          "form": "傘"
         }
       ],
       "grammarNote": "「〜ので」表示客觀原因（比「から」語氣更柔和禮貌）。"
@@ -657,7 +725,8 @@
         {
           "word": "起きる",
           "pos": "おきる",
-          "meaning": "起床"
+          "meaning": "起床",
+          "form": "起きます"
         }
       ]
     },
@@ -669,7 +738,8 @@
         {
           "word": "安い",
           "pos": "やすい",
-          "meaning": "便宜的"
+          "meaning": "便宜的",
+          "form": "安くて"
         }
       ]
     },
@@ -681,7 +751,8 @@
         {
           "word": "歩く",
           "pos": "あるく",
-          "meaning": "走路"
+          "meaning": "走路",
+          "form": "歩いて"
         }
       ]
     },
@@ -693,7 +764,8 @@
         {
           "word": "寒い",
           "pos": "さむい",
-          "meaning": "寒冷的"
+          "meaning": "寒冷的",
+          "form": "寒い"
         }
       ]
     },
@@ -705,7 +777,8 @@
         {
           "word": "図書館",
           "pos": "としょかん",
-          "meaning": "圖書館"
+          "meaning": "圖書館",
+          "form": "図書館"
         }
       ]
     },
@@ -717,7 +790,8 @@
         {
           "word": "制約",
           "pos": "せいやく",
-          "meaning": "限制、約束"
+          "meaning": "限制、約束",
+          "form": "制約"
         }
       ]
     },
@@ -729,7 +803,8 @@
         {
           "word": "調査",
           "pos": "ちょうさ",
-          "meaning": "調查"
+          "meaning": "調查",
+          "form": "調査"
         }
       ]
     },
@@ -741,7 +816,8 @@
         {
           "word": "冷静",
           "pos": "れいせい",
-          "meaning": "冷靜"
+          "meaning": "冷靜",
+          "form": "冷静"
         }
       ]
     },
@@ -753,7 +829,8 @@
         {
           "word": "現行",
           "pos": "げんこう",
-          "meaning": "現行的"
+          "meaning": "現行的",
+          "form": "現行"
         }
       ],
       "grammarNote": "「Vます形去掉ます＋きれない」＝「無法完全做到……」。"
@@ -766,7 +843,8 @@
         {
           "word": "利害",
           "pos": "りがい",
-          "meaning": "利害關係"
+          "meaning": "利害關係",
+          "form": "利害"
         }
       ]
     },
@@ -778,7 +856,8 @@
         {
           "word": "配分",
           "pos": "はいぶん",
-          "meaning": "分配、配置"
+          "meaning": "分配、配置",
+          "form": "配分"
         }
       ]
     },
@@ -790,7 +869,8 @@
         {
           "word": "度外視",
           "pos": "どがいし",
-          "meaning": "忽視、置之不理"
+          "meaning": "忽視、置之不理",
+          "form": "度外視"
         }
       ]
     },
@@ -802,7 +882,8 @@
         {
           "word": "紛争",
           "pos": "ふんそう",
-          "meaning": "紛爭、衝突"
+          "meaning": "紛爭、衝突",
+          "form": "紛争"
         }
       ],
       "grammarNote": "「Vます形去掉ます＋かねない」＝「搞不好會引發（負面結果）」。"
@@ -815,7 +896,8 @@
         {
           "word": "撤回",
           "pos": "てっかい",
-          "meaning": "撤回"
+          "meaning": "撤回",
+          "form": "撤回"
         }
       ],
       "grammarNote": "「〜を余儀なくされる」＝「被迫不得不……」。"
@@ -828,7 +910,8 @@
         {
           "word": "刷新",
           "pos": "さっしん",
-          "meaning": "革新、徹底改進"
+          "meaning": "革新、徹底改進",
+          "form": "刷新"
         }
       ],
       "grammarNote": "「〜にとどまらず」＝「不僅止於……（還進一步……）」。"
@@ -841,12 +924,14 @@
         {
           "word": "使いやすい",
           "pos": "い形容詞",
-          "meaning": "好用的、易於使用的"
+          "meaning": "好用的、易於使用的",
+          "form": "使いやすい"
         },
         {
           "word": "評判",
           "pos": "ひょうばん",
-          "meaning": "評價、口碑"
+          "meaning": "評價、口碑",
+          "form": "評判"
         }
       ]
     },
@@ -858,7 +943,8 @@
         {
           "word": "パン屋",
           "pos": "パンや",
-          "meaning": "麵包店"
+          "meaning": "麵包店",
+          "form": "パン屋"
         }
       ]
     },
@@ -870,12 +956,14 @@
         {
           "word": "良さそう",
           "pos": "連語",
-          "meaning": "看起來不錯"
+          "meaning": "看起來不錯",
+          "form": "良さそう"
         },
         {
           "word": "散歩",
           "pos": "さんぽ",
-          "meaning": "散步"
+          "meaning": "散步",
+          "form": "散歩"
         }
       ],
       "grammarNote": "「〜ので」表示客觀原因（比「から」語氣更柔和禮貌）。"
@@ -888,12 +976,14 @@
         {
           "word": "出張",
           "pos": "しゅっちょう",
-          "meaning": "出差"
+          "meaning": "出差",
+          "form": "出張"
         },
         {
           "word": "予約",
           "pos": "よやく",
-          "meaning": "預約、訂購"
+          "meaning": "預約、訂購",
+          "form": "予約"
         }
       ]
     },
@@ -905,12 +995,14 @@
         {
           "word": "言説",
           "pos": "げんせつ",
-          "meaning": "言論、論述"
+          "meaning": "言論、論述",
+          "form": "言説"
         },
         {
           "word": "曖昧",
           "pos": "あいまい",
-          "meaning": "模糊、曖昧"
+          "meaning": "模糊、曖昧",
+          "form": "曖昧"
         }
       ]
     },
@@ -922,12 +1014,14 @@
         {
           "word": "遅延",
           "pos": "ちえん",
-          "meaning": "誤點、延誤"
+          "meaning": "誤點、延誤",
+          "form": "遅延"
         },
         {
           "word": "待ち合わせ",
           "pos": "まちあわせ",
-          "meaning": "碰面、約會"
+          "meaning": "碰面、約會",
+          "form": "待ち合わせ"
         }
       ]
     },
@@ -939,12 +1033,14 @@
         {
           "word": "次第",
           "pos": "しだい",
-          "meaning": "一……就……"
+          "meaning": "一……就……",
+          "form": "次第"
         },
         {
           "word": "改めて",
           "pos": "あらためて",
-          "meaning": "再次、另行"
+          "meaning": "再次、另行",
+          "form": "改めて"
         }
       ],
       "grammarNote": "「Vます形去掉ます＋次第」＝「一……就立刻……」（商務常用）。"
@@ -957,12 +1053,14 @@
         {
           "word": "議論",
           "pos": "ぎろん",
-          "meaning": "討論、議論"
+          "meaning": "討論、議論",
+          "form": "議論"
         },
         {
           "word": "余地",
           "pos": "よち",
-          "meaning": "餘地、空間"
+          "meaning": "餘地、空間",
+          "form": "余地"
         }
       ],
       "grammarNote": "「〜の余地が残されている」＝「仍有……的空間」。"
@@ -975,12 +1073,14 @@
         {
           "word": "降りそう",
           "pos": "ふりそう",
-          "meaning": "看起來要下(雨)"
+          "meaning": "看起來要下(雨)",
+          "form": "降りそう"
         },
         {
           "word": "持って行く",
           "pos": "もっていく",
-          "meaning": "帶去"
+          "meaning": "帶去",
+          "form": "持って行った"
         }
       ],
       "grammarNote": "「〜ので」表示客觀原因（比「から」語氣更柔和禮貌）。"
@@ -993,12 +1093,14 @@
         {
           "word": "変更",
           "pos": "へんこう",
-          "meaning": "變更"
+          "meaning": "變更",
+          "form": "変更"
         },
         {
           "word": "ご連絡",
           "pos": "ごれんらく",
-          "meaning": "聯絡(敬語)"
+          "meaning": "聯絡(敬語)",
+          "form": "ご連絡"
         }
       ]
     },
@@ -1010,12 +1112,14 @@
         {
           "word": "慎重に",
           "pos": "しんちょうに",
-          "meaning": "慎重地"
+          "meaning": "慎重地",
+          "form": "慎重に"
         },
         {
           "word": "検討する",
           "pos": "けんとうする",
-          "meaning": "檢討、研議"
+          "meaning": "檢討、研議",
+          "form": "検討する"
         }
       ]
     },
@@ -1027,12 +1131,14 @@
         {
           "word": "早めに",
           "pos": "はやめに",
-          "meaning": "提早一點"
+          "meaning": "提早一點",
+          "form": "早めに"
         },
         {
           "word": "今夜",
           "pos": "こんや",
-          "meaning": "今晚"
+          "meaning": "今晚",
+          "form": "今夜"
         }
       ],
       "grammarNote": "「〜ので」接在い形容詞後表自然原因；「早めに」表比平常更早一點。"
@@ -1045,12 +1151,14 @@
         {
           "word": "待つ",
           "pos": "まつ",
-          "meaning": "等待"
+          "meaning": "等待",
+          "form": "待ちました"
         },
         {
           "word": "くらい",
           "pos": "助詞",
-          "meaning": "大約、左右"
+          "meaning": "大約、左右",
+          "form": "くらい"
         }
       ],
       "grammarNote": "「時間＋くらい」表大約的時間長度；動作發生地點使用助詞「で」。"
@@ -1063,12 +1171,14 @@
         {
           "word": "画面",
           "pos": "がめん",
-          "meaning": "畫面、螢幕"
+          "meaning": "畫面、螢幕",
+          "form": "画面"
         },
         {
           "word": "見やすい",
           "pos": "みやすい",
-          "meaning": "容易看的、好辨識的"
+          "meaning": "容易看的、好辨識的",
+          "form": "見やすい"
         }
       ],
       "grammarNote": "「Vます形去掉ます＋やすい」表示「容易……、方便……」。"
@@ -1081,12 +1191,14 @@
         {
           "word": "やむ",
           "pos": "動詞",
-          "meaning": "（雨、風）停歇"
+          "meaning": "（雨、風）停歇",
+          "form": "やんだ"
         },
         {
           "word": "近所",
           "pos": "きんじょ",
-          "meaning": "附近、鄰近地區"
+          "meaning": "附近、鄰近地區",
+          "form": "近所"
         }
       ],
       "grammarNote": "「Vた形＋ら」表示「如果／等……之後」的條件或時間順序。"
@@ -1099,12 +1211,14 @@
         {
           "word": "掃除",
           "pos": "そうじ",
-          "meaning": "打掃"
+          "meaning": "打掃",
+          "form": "掃除"
         },
         {
           "word": "映画",
           "pos": "えいが",
-          "meaning": "電影"
+          "meaning": "電影",
+          "form": "映画"
         }
       ],
       "grammarNote": "「Vて形＋から」表示做完前一個動作之後，接著做下一個動作。"
@@ -1117,12 +1231,14 @@
         {
           "word": "いつでも",
           "pos": "副詞",
-          "meaning": "隨時、無論何時"
+          "meaning": "隨時、無論何時",
+          "form": "いつでも"
         },
         {
           "word": "聞く",
           "pos": "きく",
-          "meaning": "詢問、聽"
+          "meaning": "詢問、聽",
+          "form": "聞いて"
         }
       ],
       "grammarNote": "「〜たら」表假設條件；「Vてくださいね」為親切溫和的請求語氣。"
@@ -1135,12 +1251,14 @@
         {
           "word": "仕事帰り",
           "pos": "しごとがえり",
-          "meaning": "下班回家路上"
+          "meaning": "下班回家路上",
+          "form": "仕事帰り"
         },
         {
           "word": "温かい",
           "pos": "あたたかい",
-          "meaning": "溫熱的"
+          "meaning": "溫熱的",
+          "form": "温かい"
         }
       ],
       "grammarNote": "「名詞＋帰りに」表示「在……回程順路時」。"
@@ -1153,12 +1271,14 @@
         {
           "word": "試験",
           "pos": "しけん",
-          "meaning": "考試"
+          "meaning": "考試",
+          "form": "試験"
         },
         {
           "word": "復習する",
           "pos": "ふくしゅうする",
-          "meaning": "複習"
+          "meaning": "複習",
+          "form": "復習しています"
         }
       ],
       "grammarNote": "「少しずつ」表「一點一點地」；「Vている」表示目前持續中的習慣。"
@@ -1171,12 +1291,14 @@
         {
           "word": "資料",
           "pos": "しりょう",
-          "meaning": "資料、文件"
+          "meaning": "資料、文件",
+          "form": "資料"
         },
         {
           "word": "確認する",
           "pos": "かくにんする",
-          "meaning": "確認"
+          "meaning": "確認",
+          "form": "確認して"
         }
       ],
       "grammarNote": "「Vておく」表示為了接下來的事情「事先做好某事」。"
@@ -1189,12 +1311,14 @@
         {
           "word": "混む",
           "pos": "こむ",
-          "meaning": "擁擠、塞車"
+          "meaning": "擁擠、塞車",
+          "form": "混ん"
         },
         {
           "word": "かもしれない",
           "pos": "文法",
-          "meaning": "也許、可能"
+          "meaning": "也許、可能",
+          "form": "かもしれない"
         }
       ],
       "grammarNote": "「〜かもしれない」表推測「也許會……」，後接「ので」說明提早出門的理由。"
@@ -1207,12 +1331,14 @@
         {
           "word": "見落とす",
           "pos": "みおとす",
-          "meaning": "漏看、忽略"
+          "meaning": "漏看、忽略",
+          "form": "見落とさない"
         },
         {
           "word": "重要",
           "pos": "じゅうよう",
-          "meaning": "重要的"
+          "meaning": "重要的",
+          "form": "重要"
         }
       ],
       "grammarNote": "「Vない形＋ように」表示「為了不要發生某事」的目的句型。"
@@ -1225,12 +1351,14 @@
         {
           "word": "作業",
           "pos": "さぎょう",
-          "meaning": "作業、工作"
+          "meaning": "作業、工作",
+          "form": "作業"
         },
         {
           "word": "休憩",
           "pos": "きゅうけい",
-          "meaning": "休息"
+          "meaning": "休息",
+          "form": "休憩"
         }
       ],
       "grammarNote": "「名詞＋より」表比較基準「比……更……」；搭配「休憩を取る（休息一下）」。"
@@ -1243,12 +1371,14 @@
         {
           "word": "踏まえて",
           "pos": "ふまえて",
-          "meaning": "基於、考量到"
+          "meaning": "基於、考量到",
+          "form": "踏まえて"
         },
         {
           "word": "修正する",
           "pos": "しゅうせいする",
-          "meaning": "修改、修正"
+          "meaning": "修改、修正",
+          "form": "修正しました"
         }
       ],
       "grammarNote": "「名詞＋を踏まえて」表示「基於……前提／考量到……再採取行動」（商務高頻）。"
@@ -1261,12 +1391,14 @@
         {
           "word": "詳細",
           "pos": "しょうさい",
-          "meaning": "細節、詳情"
+          "meaning": "細節、詳情",
+          "form": "詳細"
         },
         {
           "word": "関係者",
           "pos": "かんけいしゃ",
-          "meaning": "相關人員"
+          "meaning": "相關人員",
+          "form": "関係者"
         }
       ],
       "grammarNote": "「Vます形去掉ます＋次第」表示「一……就立刻……」，常搭配謙讓語「いたします」。"
@@ -1281,7 +1413,8 @@
         {
           "word": "Abend",
           "pos": "m.",
-          "meaning": "晚上"
+          "meaning": "晚上",
+          "form": "Abend"
         }
       ]
     },
@@ -1293,7 +1426,8 @@
         {
           "word": "Minuten",
           "pos": "pl.",
-          "meaning": "分鐘"
+          "meaning": "分鐘",
+          "form": "Minuten"
         }
       ],
       "grammarNote": "注意分離動詞（如 ankommen → kommt ... an）：前綴跑到句尾。"
@@ -1306,7 +1440,8 @@
         {
           "word": "Ausflug",
           "pos": "m.",
-          "meaning": "郊遊、短途旅行"
+          "meaning": "郊遊、短途旅行",
+          "form": "Ausflug"
         }
       ]
     },
@@ -1318,7 +1453,8 @@
         {
           "word": "kümmern",
           "pos": "v.",
-          "meaning": "處理、照顧"
+          "meaning": "處理、照顧",
+          "form": "kümmern"
         }
       ]
     },
@@ -1330,7 +1466,8 @@
         {
           "word": "Wohnung",
           "pos": "f.",
-          "meaning": "公寓、住處"
+          "meaning": "公寓、住處",
+          "form": "Wohnung"
         }
       ]
     },
@@ -1342,7 +1479,8 @@
         {
           "word": "aufgrund",
           "pos": "prep.",
-          "meaning": "由於、因為"
+          "meaning": "由於、因為",
+          "form": "Aufgrund"
         }
       ]
     },
@@ -1354,7 +1492,8 @@
         {
           "word": "Kosten",
           "pos": "pl.",
-          "meaning": "成本、費用"
+          "meaning": "成本、費用",
+          "form": "Kosten"
         }
       ]
     },
@@ -1366,7 +1505,8 @@
         {
           "word": "Müdigkeit",
           "pos": "f.",
-          "meaning": "疲勞"
+          "meaning": "疲勞",
+          "form": "Müdigkeit"
         }
       ],
       "grammarNote": "「trotz + Genitiv（第二格）」表「儘管……」。"
@@ -1379,7 +1519,8 @@
         {
           "word": "Bedeutung",
           "pos": "f.",
-          "meaning": "重要性、意義"
+          "meaning": "重要性、意義",
+          "form": "Bedeutung"
         }
       ]
     },
@@ -1391,7 +1532,8 @@
         {
           "word": "verlässlich",
           "pos": "adj.",
-          "meaning": "可靠的"
+          "meaning": "可靠的",
+          "form": "verlässliche"
         }
       ]
     },
@@ -1403,7 +1545,8 @@
         {
           "word": "Lieferkette",
           "pos": "f.",
-          "meaning": "供應鏈"
+          "meaning": "供應鏈",
+          "form": "Lieferketten"
         }
       ]
     },
@@ -1415,7 +1558,8 @@
         {
           "word": "nachhaltig",
           "pos": "adj.",
-          "meaning": "持久地、永續地"
+          "meaning": "持久地、永續地",
+          "form": "nachhaltig"
         }
       ]
     },
@@ -1427,7 +1571,8 @@
         {
           "word": "präzise",
           "pos": "adj.",
-          "meaning": "精確的"
+          "meaning": "精確的",
+          "form": "präzise"
         }
       ]
     },
@@ -1439,7 +1584,8 @@
         {
           "word": "Realität",
           "pos": "f.",
-          "meaning": "現實"
+          "meaning": "現實",
+          "form": "Realität"
         }
       ]
     },
@@ -1451,7 +1597,8 @@
         {
           "word": "Kritik",
           "pos": "f.",
-          "meaning": "批評"
+          "meaning": "批評",
+          "form": "Kritik"
         }
       ]
     },
@@ -1463,12 +1610,14 @@
         {
           "word": "Freund",
           "pos": "m.",
-          "meaning": "朋友"
+          "meaning": "朋友",
+          "form": "Freund"
         },
         {
           "word": "Besuch",
           "pos": "m.",
-          "meaning": "拜訪、作客"
+          "meaning": "拜訪、作客",
+          "form": "Besuch"
         }
       ]
     },
@@ -1480,12 +1629,14 @@
         {
           "word": "treffen",
           "pos": "v.",
-          "meaning": "見面、碰面"
+          "meaning": "見面、碰面",
+          "form": "treffen"
         },
         {
           "word": "Uhr",
           "pos": "f.",
-          "meaning": "點鐘"
+          "meaning": "點鐘",
+          "form": "Uhr"
         }
       ]
     },
@@ -1497,12 +1648,14 @@
         {
           "word": "Heimweg",
           "pos": "m.",
-          "meaning": "回家的路"
+          "meaning": "回家的路",
+          "form": "Heimweg"
         },
         {
           "word": "frisch",
           "pos": "adj.",
-          "meaning": "新鮮的"
+          "meaning": "新鮮的",
+          "form": "frisches"
         }
       ],
       "grammarNote": "注意分離動詞（如 einkaufen → kaufe ... ein）。"
@@ -1515,12 +1668,14 @@
         {
           "word": "Samstag",
           "pos": "m.",
-          "meaning": "星期六"
+          "meaning": "星期六",
+          "form": "Samstag"
         },
         {
           "word": "Schwester",
           "pos": "f.",
-          "meaning": "姊姊／妹妹"
+          "meaning": "姊姊／妹妹",
+          "form": "Schwester"
         }
       ]
     },
@@ -1532,12 +1687,14 @@
         {
           "word": "abschließen",
           "pos": "v.",
-          "meaning": "上鎖"
+          "meaning": "上鎖",
+          "form": "abzuschließen"
         },
         {
           "word": "vor dem Schlafen",
           "pos": "phr.",
-          "meaning": "睡覺前"
+          "meaning": "睡覺前",
+          "form": "vor dem Schlafen"
         }
       ]
     },
@@ -1549,12 +1706,14 @@
         {
           "word": "angesichts",
           "pos": "prep.",
-          "meaning": "鑑於、面對"
+          "meaning": "鑑於、面對",
+          "form": "Angesichts"
         },
         {
           "word": "Neuausrichtung",
           "pos": "f.",
-          "meaning": "重新定位、調整方向"
+          "meaning": "重新定位、調整方向",
+          "form": "Neuausrichtung"
         }
       ]
     },
@@ -1566,12 +1725,14 @@
         {
           "word": "regelmäßig",
           "pos": "adj.",
-          "meaning": "規律地"
+          "meaning": "規律地",
+          "form": "regelmäßig"
         },
         {
           "word": "Sport treiben",
           "pos": "phr.",
-          "meaning": "做運動"
+          "meaning": "做運動",
+          "form": "Sport treibe"
         }
       ]
     },
@@ -1583,12 +1744,14 @@
         {
           "word": "knapp",
           "pos": "adj.",
-          "meaning": "緊迫的、不足的"
+          "meaning": "緊迫的、不足的",
+          "form": "knappen"
         },
         {
           "word": "rechtzeitig",
           "pos": "adv.",
-          "meaning": "準時地"
+          "meaning": "準時地",
+          "form": "rechtzeitig"
         }
       ]
     },
@@ -1600,12 +1763,14 @@
         {
           "word": "Maßnahme",
           "pos": "f.",
-          "meaning": "措施"
+          "meaning": "措施",
+          "form": "Maßnahme"
         },
         {
           "word": "Entlastung",
           "pos": "f.",
-          "meaning": "舒緩、減輕負擔"
+          "meaning": "舒緩、減輕負擔",
+          "form": "Entlastung"
         }
       ]
     },
@@ -1617,12 +1782,14 @@
         {
           "word": "obwohl",
           "pos": "conj.",
-          "meaning": "雖然"
+          "meaning": "雖然",
+          "form": "Obwohl"
         },
         {
           "word": "spazieren gehen",
           "pos": "phr.",
-          "meaning": "散步"
+          "meaning": "散步",
+          "form": "spazieren gegangen"
         }
       ]
     },
@@ -1634,12 +1801,14 @@
         {
           "word": "Entscheidung",
           "pos": "f.",
-          "meaning": "決定"
+          "meaning": "決定",
+          "form": "Entscheidung"
         },
         {
           "word": "überstürzt",
           "pos": "adj.",
-          "meaning": "草率的、倉促的"
+          "meaning": "草率的、倉促的",
+          "form": "überstürzt"
         }
       ]
     },
@@ -1651,12 +1820,14 @@
         {
           "word": "Ergebnisse",
           "pos": "pl.",
-          "meaning": "結果"
+          "meaning": "結果",
+          "form": "Ergebnisse"
         },
         {
           "word": "aufwerfen",
           "pos": "v.",
-          "meaning": "提出、引發"
+          "meaning": "提出、引發",
+          "form": "werfen ... auf"
         }
       ]
     },
@@ -1668,12 +1839,14 @@
         {
           "word": "aufstehen",
           "pos": "v.",
-          "meaning": "起床"
+          "meaning": "起床",
+          "form": "stehe ... auf"
         },
         {
           "word": "Morgen",
           "pos": "m.",
-          "meaning": "早晨"
+          "meaning": "早晨",
+          "form": "Morgen"
         }
       ],
       "grammarNote": "分離動詞 aufstehen → stehe ... auf；時間點用介系詞 um。"
@@ -1686,12 +1859,14 @@
         {
           "word": "Fahrkarte",
           "pos": "f.",
-          "meaning": "車票"
+          "meaning": "車票",
+          "form": "Fahrkarte"
         },
         {
           "word": "kaufen",
           "pos": "v.",
-          "meaning": "購買"
+          "meaning": "購買",
+          "form": "kaufen"
         }
       ],
       "grammarNote": "情態動詞 kann 擺第二位，原形動詞 kaufen 放句尾。"
@@ -1704,12 +1879,14 @@
         {
           "word": "Schlüssel",
           "pos": "m.",
-          "meaning": "鑰匙"
+          "meaning": "鑰匙",
+          "form": "Schlüssel"
         },
         {
           "word": "suchen",
           "pos": "v.",
-          "meaning": "尋找"
+          "meaning": "尋找",
+          "form": "suche"
         }
       ],
       "grammarNote": "suchen 接第四格（meinen Schlüssel）；seit 表「已經……（持續至今）」。"
@@ -1722,12 +1899,14 @@
         {
           "word": "Essen",
           "pos": "n.",
-          "meaning": "餐點、吃飯"
+          "meaning": "餐點、吃飯",
+          "form": "Essen"
         },
         {
           "word": "Kaffee",
           "pos": "m.",
-          "meaning": "咖啡"
+          "meaning": "咖啡",
+          "form": "Kaffee"
         }
       ],
       "grammarNote": "介系詞 nach 固定接第三格（nach dem Essen）；trinken 接第四格（einen Kaffee）。"
@@ -1740,12 +1919,14 @@
         {
           "word": "Flughafen",
           "pos": "m.",
-          "meaning": "機場"
+          "meaning": "機場",
+          "form": "Flughafen"
         },
         {
           "word": "abholen",
           "pos": "v.",
-          "meaning": "去接（人／物）"
+          "meaning": "去接（人／物）",
+          "form": "abholen"
         }
       ],
       "grammarNote": "有情態動詞 kannst 時，分離動詞 abholen 保持完整原形放句尾。"
@@ -1758,12 +1939,14 @@
         {
           "word": "Kuchen",
           "pos": "m.",
-          "meaning": "蛋糕"
+          "meaning": "蛋糕",
+          "form": "Kuchen"
         },
         {
           "word": "mitbringen",
           "pos": "v.",
-          "meaning": "隨身攜帶、帶來"
+          "meaning": "隨身攜帶、帶來",
+          "form": "bringe ... mit"
         }
       ],
       "grammarNote": "分離動詞 mitbringen → bringe ... mit，前綴 mit 移到句尾。"
@@ -1776,12 +1959,14 @@
         {
           "word": "draußen",
           "pos": "adv.",
-          "meaning": "在外面"
+          "meaning": "在外面",
+          "form": "draußen"
         },
         {
           "word": "regnen",
           "pos": "v.",
-          "meaning": "下雨"
+          "meaning": "下雨",
+          "form": "regnet"
         }
       ],
       "grammarNote": "短 weil 子句練習：weil 引導的從句動詞（regnet）放最後。"
@@ -1794,12 +1979,14 @@
         {
           "word": "Regenschirm",
           "pos": "m.",
-          "meaning": "雨傘"
+          "meaning": "雨傘",
+          "form": "Regenschirm"
         },
         {
           "word": "Bus",
           "pos": "m.",
-          "meaning": "公車"
+          "meaning": "公車",
+          "form": "Bus"
         }
       ],
       "grammarNote": "現在完成式「habe ... vergessen」成框形結構；im = in dem（第三格靜態位置）。"
@@ -1812,12 +1999,14 @@
         {
           "word": "Licht",
           "pos": "n.",
-          "meaning": "燈光"
+          "meaning": "燈光",
+          "form": "Licht"
         },
         {
           "word": "dunkel",
           "pos": "adj.",
-          "meaning": "昏暗的、黑的"
+          "meaning": "昏暗的、黑的",
+          "form": "dunkel"
         }
       ],
       "grammarNote": "祈使句配分離動詞 anmachen → Mach ... an，前綴 an 移至分句尾。"
@@ -1830,12 +2019,14 @@
         {
           "word": "Urlaub",
           "pos": "m.",
-          "meaning": "假期、休假"
+          "meaning": "假期、休假",
+          "form": "Urlaub"
         },
         {
           "word": "freuen",
           "pos": "v.",
-          "meaning": "高興、期待"
+          "meaning": "高興、期待",
+          "form": "freue"
         }
       ],
       "grammarNote": "固定搭配「sich freuen auf + 第四格（den Urlaub）」表示期待未來某事。"
@@ -1848,12 +2039,14 @@
         {
           "word": "Weg",
           "pos": "m.",
-          "meaning": "路、路線"
+          "meaning": "路、路線",
+          "form": "Weg"
         },
         {
           "word": "erklären",
           "pos": "v.",
-          "meaning": "解釋、說明"
+          "meaning": "解釋、說明",
+          "form": "erklären"
         }
       ],
       "grammarNote": "禮貌問路句型「Können Sie mir ... erklären?」，原形動詞 erklären 置於句尾。"
@@ -1866,12 +2059,14 @@
         {
           "word": "Verspätung",
           "pos": "f.",
-          "meaning": "誤點、延遲"
+          "meaning": "誤點、延遲",
+          "form": "Verspätung"
         },
         {
           "word": "glauben",
           "pos": "v.",
-          "meaning": "認為、相信"
+          "meaning": "認為、相信",
+          "form": "glaube"
         }
       ],
       "grammarNote": "從屬連接詞 dass 引導子句，助動詞 hat 移到句尾；-ung 結尾名詞皆為陰性（die）。"

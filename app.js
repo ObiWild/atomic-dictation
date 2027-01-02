@@ -246,14 +246,69 @@
   const JA_ICHIDAN_BEFORE_RU = /[えけげせぜてでねへべぺめれいきぎしじちぢにひびぴみり]$/;
 
   /**
-   * Strict cloze matcher: never chops pure-kanji nouns (e.g. 今度 != 今日)
-   * and returns both the cloze display and ALL accepted answer forms
-   * (surface form heard in sentence AND dictionary form stored in vocab).
+   * Match explicit surface `form` (single or `...`-separated multi-part like "fängt ... an").
+   * Uses no regex lookbehind for older Safari compatibility.
    */
-  function matchClozeInSentence(sentenceText, targetWord, lang) {
+  function matchExplicitFormInSentence(sentenceText, explicitForm, lang) {
+    const txt = String(sentenceText || '');
+    const raw = String(explicitForm || '').trim();
+    if (!txt || !raw) return null;
+    const isW = (c) => !!c && /[\p{L}\p{M}\p{N}']/u.test(c);
+    const segs = raw.split(/\s*\.\.\.\s*/).map((p) => p.trim()).filter(Boolean);
+    if (!segs.length) return null;
+
+    const parts = [];
+    let cursor = 0;
+    for (const seg of segs) {
+      let found = -1;
+      for (let p = txt.indexOf(seg, cursor); p >= 0; p = txt.indexOf(seg, p + 1)) {
+        if (lang === 'ja' || (!isW(txt[p - 1]) && !isW(txt[p + seg.length]))) {
+          found = p;
+          break;
+        }
+      }
+      if (found < 0) return null;
+      parts.push({ start: found, end: found + seg.length, text: seg });
+      cursor = found + seg.length;
+    }
+
+    const blank = lang === 'ja' ? '＿＿＿＿' : '______';
+    let cloze = txt;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const pt = parts[i];
+      cloze = cloze.slice(0, pt.start) + blank + cloze.slice(pt.end);
+    }
+    const surfaceJoined = parts.map((p) => p.text).join(' ');
+    const displayMatched = parts.length > 1 ? parts.map((p) => p.text).join(' ... ') : parts[0].text;
+    return {
+      cloze,
+      matchedText: displayMatched,
+      acceptedForms: [surfaceJoined, raw]
+    };
+  }
+
+  /**
+   * Strict cloze matcher: uses explicit `form` (single or multi-part `...`) first;
+   * otherwise falls back to strict rules that never chop pure-kanji nouns (e.g. 今度 != 今日)
+   * and returns both the cloze display and ALL accepted answer forms.
+   */
+  function matchClozeInSentence(sentenceText, targetWord, lang, explicitForm) {
     const txt = String(sentenceText || '');
     const w = String(targetWord || '').trim();
     if (!txt || !w) return null;
+
+    if (explicitForm) {
+      const exp = matchExplicitFormInSentence(txt, explicitForm, lang);
+      if (exp) {
+        const forms = exp.acceptedForms.slice();
+        if (!forms.includes(w)) forms.push(w);
+        return {
+          cloze: exp.cloze,
+          matchedText: exp.matchedText,
+          acceptedForms: forms
+        };
+      }
+    }
 
     // 1. Japanese: exact match first, then strict grammatical inflection only
     if (lang === 'ja') {
@@ -435,6 +490,7 @@
   function isQuizAnswerMatch(userRaw, quizItemObj, sentenceObj) {
     if (!quizItemObj) return false;
     const lang = quizItemObj.lang;
+    const cleanDots = (s) => String(s || '').replace(/\s*\.\.\.\s*/g, ' ');
     const candidates = [quizItemObj.word];
     if (sentenceObj && Array.isArray(sentenceObj.acceptedForms)) {
       sentenceObj.acceptedForms.forEach((f) => {
@@ -442,17 +498,17 @@
       });
     }
     const bareUserDe = lang === 'de'
-      ? normalizeForCompare(String(userRaw || '').replace(/^(der|die|das)\s+/i, ''), 'de')
+      ? normalizeForCompare(cleanDots(userRaw).replace(/^(der|die|das)\s+/i, ''), 'de')
       : '';
     for (const cand of candidates) {
-      const targetNorm = normalizeForCompare(cand, lang);
-      let ansNorm = normalizeForCompare(userRaw, lang);
+      const targetNorm = normalizeForCompare(cleanDots(cand), lang);
+      let ansNorm = normalizeForCompare(cleanDots(userRaw), lang);
       if (lang === 'ja') {
         ansNorm = applyValidJaKanjiEquivalence(ansNorm, targetNorm);
       }
       if (ansNorm && ansNorm === targetNorm) return true;
       if (lang === 'de') {
-        const bareCand = normalizeForCompare(String(cand || '').replace(/^(der|die|das)\s+/i, ''), 'de');
+        const bareCand = normalizeForCompare(cleanDots(cand).replace(/^(der|die|das)\s+/i, ''), 'de');
         if (bareUserDe && bareUserDe === bareCand) return true;
       }
     }
@@ -535,6 +591,7 @@
           id: cv.id || `${cv.lang}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           lang: String(cv.lang || '').trim(),
           word: String(cv.word || '').trim(),
+          form: String(cv.form || '').trim(),
           pos: String(cv.pos || '').trim(),
           meaning: String(cv.meaning || '').trim(),
           mastered: Boolean(cv.mastered),
@@ -577,6 +634,9 @@
         }
         if (cloudItem.lastReviewed && (!existing.lastReviewed || cloudItem.lastReviewed >= existing.lastReviewed)) {
           existing.lastReviewed = cloudItem.lastReviewed;
+        }
+        if (cloudItem.form && !existing.form) {
+          existing.form = cloudItem.form;
         }
         if (cloudItem.sourceSentence && !existing.sourceSentence) {
           existing.sourceSentence = cloudItem.sourceSentence;
@@ -721,6 +781,7 @@
             id: v.id || `${v.lang}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
             lang: String(v.lang || '').trim(),
             word: String(v.word || '').trim(),
+            form: String(v.form || '').trim(),
             pos: String(v.pos || '').trim(),
             meaning: String(v.meaning || '').trim(),
             mastered: Boolean(v.mastered),
@@ -940,6 +1001,7 @@
       id: vocabItem.id,
       lang: vocabItem.lang,
       word: vocabItem.word,
+      form: vocabItem.form || '',
       pos: vocabItem.pos || '',
       meaning: vocabItem.meaning || '',
       mastered: Boolean(vocabItem.mastered),
@@ -1296,13 +1358,15 @@
       if (item.deleted) {
         item.deleted = false;
         item.mastered = false;
+        item.form = wordObj.form || item.form || '';
         item.pos = wordObj.pos || item.pos;
         item.meaning = wordObj.meaning || item.meaning;
         item.sourceSentence = sourceSentence || item.sourceSentence || '';
         item.updatedAt = nowTs;
         enqueueVocabSync(item);
-      } else if (sourceSentence && !item.sourceSentence) {
-        item.sourceSentence = sourceSentence;
+      } else if ((sourceSentence && !item.sourceSentence) || (wordObj.form && !item.form)) {
+        if (sourceSentence && !item.sourceSentence) item.sourceSentence = sourceSentence;
+        if (wordObj.form && !item.form) item.form = String(wordObj.form).trim();
         item.updatedAt = nowTs;
         enqueueVocabSync(item);
       }
@@ -1313,6 +1377,7 @@
       id: `${lang}_${nowTs}_${Math.random().toString(36).slice(2, 6)}`,
       lang,
       word: cleanWord,
+      form: String(wordObj.form || '').trim(),
       pos: String(wordObj.pos || '').trim(),
       meaning: String(wordObj.meaning || '').trim(),
       mastered: false,
@@ -1371,7 +1436,7 @@
   function findClozeSentence(v) {
     const src = findSourceSentence(v);
     if (src && hasAudioForText(src.text)) {
-      const m = matchClozeInSentence(src.text, v.word, v.lang);
+      const m = matchClozeInSentence(src.text, v.word, v.lang, v.form);
       if (m) {
         return {
           text: src.text,
@@ -1385,7 +1450,8 @@
 
     for (const s of (SENTENCE_BANK[v.lang] || [])) {
       if (!hasAudioForText(s.text)) continue;
-      const m = matchClozeInSentence(s.text, v.word, v.lang);
+      const bankVocab = (s.vocab || []).find((sv) => String(sv.word || '').trim().toLowerCase() === String(v.word || '').trim().toLowerCase());
+      const m = matchClozeInSentence(s.text, v.word, v.lang, (bankVocab && bankVocab.form) || v.form);
       if (m) {
         return {
           text: s.text,
@@ -1529,7 +1595,7 @@
         </div>
         <div class="flex-gap-1-5 shrink-0">
           <button type="button" class="chip-btn speak-word-btn" data-word="${escapeHtml(v.word)}" aria-label="播放發音">🔊</button>
-          <button type="button" class="chip-btn save-word-btn ${exists ? 'saved' : ''}" data-word="${escapeHtml(v.word)}" data-pos="${escapeHtml(v.pos)}" data-meaning="${escapeHtml(v.meaning)}">
+          <button type="button" class="chip-btn save-word-btn ${exists ? 'saved' : ''}" data-word="${escapeHtml(v.word)}" data-form="${escapeHtml(v.form || '')}" data-pos="${escapeHtml(v.pos)}" data-meaning="${escapeHtml(v.meaning)}">
             ${exists ? '已收藏' : '＋生字'}
           </button>
         </div>
@@ -1979,7 +2045,8 @@
     setInlineStatus('prefetch-status-msg', `準備下載 0 / ${total}…`, false);
 
     try {
-      const cache = await caches.open('atomic-dictation-v5-audio');
+      const cache = await caches.open('atomic-dictation-v6-audio');
+      const keepUrls = new Set(files.map((f) => new URL(`./audio/${f}`, location.href).href));
       const concurrency = 6;
       let idx = 0;
       async function worker() {
@@ -2003,7 +2070,18 @@
         }
       }
       await Promise.all(Array.from({ length: concurrency }, worker));
-      showToast(failed ? `離線快取完成（${failed} 個失敗）` : `已全部快取 ${total} 筆離線音檔！`);
+      // Clean up stale MP3s no longer referenced by manifest.json + drop legacy v5 cache
+      let removed = 0;
+      const cachedReqs = await cache.keys();
+      for (const req of cachedReqs) {
+        if (req.url.endsWith('.mp3') && !keepUrls.has(req.url)) {
+          await cache.delete(req);
+          removed++;
+        }
+      }
+      if (caches.delete) await caches.delete('atomic-dictation-v5-audio').catch(() => {});
+      const cleanNote = removed ? `（已清理 ${removed} 筆過期音檔）` : '';
+      showToast(failed ? `離線快取完成（${failed} 個失敗）${cleanNote}` : `已全部快取 ${total} 筆離線音檔！${cleanNote}`);
     } catch (e) {
       setInlineStatus('prefetch-status-msg', '快取過程發生錯誤：' + e.message, true);
     } finally {
@@ -2138,6 +2216,7 @@
         if (!existing) {
           upsertVocab(currentLang, {
             word,
+            form: saveBtn.dataset.form || '',
             pos: saveBtn.dataset.pos,
             meaning: saveBtn.dataset.meaning
           }, item ? item.text : '');
@@ -2274,9 +2353,17 @@
     });
     document.getElementById('quiz-check-btn').addEventListener('click', checkQuizAnswer);
     document.getElementById('quiz-input').addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Enter') {
         e.preventDefault();
         checkQuizAnswer();
+      }
+    });
+    document.getElementById('dictation-input').addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        gradeSubmission();
       }
     });
 

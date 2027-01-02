@@ -1,10 +1,10 @@
-/* Atomic Dictation V5 Service Worker
+/* Atomic Dictation V6 Service Worker
  * - Never intercepts cross-origin requests (e.g. script.google.com GAS sync)
  * - App shell & JSON data: network-first with cache fallback
- * - Local MP3 audio: cache-first with runtime caching
+ * - Local MP3 audio: cache-first with HTTP Range (206) support for iOS Safari
  */
-const SHELL_CACHE = 'atomic-dictation-v5-shell';
-const AUDIO_CACHE = 'atomic-dictation-v5-audio';
+const SHELL_CACHE = 'atomic-dictation-v6-shell';
+const AUDIO_CACHE = 'atomic-dictation-v6-audio';
 
 const SHELL_ASSETS = [
   './',
@@ -43,6 +43,37 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function buildRangeResponse(response, rangeHeader) {
+  return response.arrayBuffer().then((buf) => {
+    const total = buf.byteLength;
+    const match = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
+    if (!match) return response;
+
+    let start = match[1] ? parseInt(match[1], 10) : 0;
+    let end = match[2] ? parseInt(match[2], 10) : total - 1;
+    if (isNaN(start)) start = 0;
+    if (isNaN(end) || end >= total) end = total - 1;
+    if (start > end || start >= total) {
+      return new Response('', {
+        status: 416,
+        headers: { 'Content-Range': `bytes */${total}` }
+      });
+    }
+
+    const sliced = buf.slice(start, end + 1);
+    return new Response(sliced, {
+      status: 206,
+      statusText: 'Partial Content',
+      headers: {
+        'Content-Type': response.headers.get('Content-Type') || 'audio/mpeg',
+        'Content-Range': `bytes ${start}-${end}/${total}`,
+        'Content-Length': String(sliced.byteLength),
+        'Accept-Ranges': 'bytes'
+      }
+    });
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -63,15 +94,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for local MP3 audio files
+  // Cache-first for local MP3 audio files with Range (206) support
   if (url.pathname.endsWith('.mp3')) {
+    const rangeHeader = req.headers.get('range');
+    const cleanUrl = url.origin + url.pathname;
     event.respondWith(
       caches.open(AUDIO_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          if (cached) return cached;
-          return fetch(req).then((res) => {
-            if (res && res.ok) {
-              cache.put(req, res.clone()).catch(() => {});
+        cache.match(cleanUrl).then((cached) => {
+          const hitPromise = cached
+            ? Promise.resolve(cached)
+            : fetch(cleanUrl).then((res) => {
+              if (res && res.ok) {
+                cache.put(cleanUrl, res.clone()).catch(() => {});
+              }
+              return res;
+            });
+          return hitPromise.then((res) => {
+            if (rangeHeader && res && res.ok) {
+              return buildRangeResponse(res, rangeHeader);
             }
             return res;
           });
